@@ -89,6 +89,16 @@ courses:
     glob: "content/chapters/*.md"
     progress: true
     paths: [path-to-flashattention]
+  - id: rocm
+    mark: HIP
+    name: GPU programming with ROCm and HIP
+    url: https://rocm.ifkash.dev/
+    blurb: "A very small course on an AMD integrated GPU: kernels, memory, parallel patterns, and races in HIP, with the CUDA equivalent of every call. Each lab is graded against a CPU result."
+    lessons: 6
+    unit: chapters
+    stage: systems
+    order: 6
+    tracks: [gpu, hip, cuda]
   - id: tpu
     mark: TPU
     name: Tiny TPU
@@ -97,7 +107,7 @@ courses:
     lessons: 10
     unit: lessons
     stage: systems
-    order: 6
+    order: 7
     tracks: [hardware]
   - id: qwen
     mark: LLM
@@ -107,7 +117,7 @@ courses:
     lessons: 22
     unit: chapters
     stage: systems
-    order: 7
+    order: 8
     tracks: [inference, gpu]
     repo: kashifulhaque/learn-inference
     glob: "content/chapters/*.md"
@@ -121,7 +131,7 @@ courses:
     lessons: 64
     unit: lessons
     stage: applied
-    order: 8
+    order: 9
     tracks: [rl, post-training]
     repo: weights-and-wires/rl
     glob: "content/lessons/*.md"
@@ -135,7 +145,7 @@ courses:
     lessons: 65
     unit: lessons
     stage: applied
-    order: 9
+    order: 10
     tracks: [speech, audio]
     repo: weights-and-wires/speech
     glob: "content/lessons/*.md"
