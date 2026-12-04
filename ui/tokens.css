@@ -1,155 +1,232 @@
 /*
- * Design tokens for every ifkash.dev course site.
+ * Design tokens for every ifkash.dev course site: the kit DEFAULT palette,
+ * NASA Manual. Graphics-standards-manual clarity: white sheet, NASA blue,
+ * worm-red accent.
  *
- * The palette is arm64 Fieldnotes, copied value for value: green-tinted ink on
- * warm paper, forest green for interactive elements, and terracotta for small
- * labels. Components read these variables and never a raw colour, so dark mode
- * is one re-declaration of the same names.
+ * This file is structure and defaults. Each course keeps its own identity in
+ * frontend/src/theme/course.css (a copy of redesign/tokens/<course>.css),
+ * imported AFTER the kit so its values win. See README.md.
+ *
+ * Names are historical. --forest is the "interactive colour" (links, active
+ * states, progress, primary buttons) and is NASA blue here, not green. It
+ * keeps the arm64 Fieldnotes name because dozens of components read it.
+ * Nothing is renamed.
+ *
+ * Components read these variables and never a raw colour, so dark mode is one
+ * re-declaration of the same names. Type tokens (--sans, --serif, --mono,
+ * --prose-*, --heading-*, --h1-size) live in type.css; --radius lives here.
  *
  * Theme selection: with no data-theme attribute, the page follows the system
  * setting. data-theme="light" or data-theme="dark" on <html> pins a theme.
+ * ui/theme.js always sets data-theme, and supports dark-first courses.
  */
 
 :root {
   color-scheme: light;
-
-  /* Surfaces, darkest last. */
-  --paper: #f7f6f0;
-  --surface: #fffef9;
-  --surface-muted: #eeeee5;
-
-  /* Text. */
-  --ink: #263e33;
-  --muted: #637065;
-
-  /* Primary hue. Links, active states, progress, and primary buttons. */
-  --forest: #1d4939;
-  --forest-soft: #e5ece1;
-
-  /* Warm accent. Kickers, callout bars, and the focus ring. */
-  --accent: #d6905e;
-  --accent-ink: #97512b;
-  --accent-soft: #f5e9dc;
-
-  /* Hairlines. */
-  --line: #d9ddd1;
-  --strong-line: #b8c2b3;
-
-  /* Errors and failed checks. */
-  --error: #a33832;
-  --error-soft: #f7e6e1;
-
-  --shadow: 0 14px 40px rgb(27 47 34 / 10%);
-
-  /* Plot series for figures, charts, and audio demos. Each pair stays apart
-     for readers who can't tell red from green. */
-  --series-1: #1d4939;
-  --series-2: #b5652f;
-  --series-3: #3f6f95;
-  --series-4: #82508f;
-  --series-5: #a33832;
-  --series-6: #5c7d2e;
+  --paper: #fbfbfa;
+  --surface: #ffffff;
+  --surface-muted: #eef0f4;
+  --ink: #10131a;
+  --muted: #555c6b;
+  --forest: #0b3d91;
+  --forest-soft: #dee4ed;
+  --accent: #e0301a;
+  --accent-ink: #c62c16;
+  --accent-soft: #f8e3df;
+  --line: #dadbdb;
+  --strong-line: #a2a3a5;
+  --error: #b3261e;
+  --error-soft: #f2e1e0;
+  --code-bg: #0f1a33;
+  --code-ink: #eaf0fb;
+  --code-muted: #93a4c6;
+  --code-line: #323c53;
+  --hl-keyword: #ff7a66;
+  --hl-string: #8fe0c0;
+  --hl-number: #ffcf66;
+  --hl-comment: #93a4c6;
+  --hl-title: #7fb0ff;
+  --hl-type: #c0a8ff;
+  --series-1: #0072B2;
+  --series-2: #c675a2;
+  --series-3: #444444;
+  --series-4: #e76373;
+  --series-5: #0b3d91;
+  --series-6: #e0301a;
+  --code-button-line: var(--code-line);
+  --code-gutter: var(--code-muted);
+  --code-hover: color-mix(in oklab, var(--code-bg) 88%, var(--code-ink));
+  --code-selection: color-mix(in oklab, var(--code-bg) 78%, var(--hl-title));
+  --code-active-line: color-mix(in oklab, var(--code-bg) 94%, var(--code-ink));
+  --code-ok: var(--hl-string);
+  --code-error: color-mix(in oklab, var(--error) 55%, var(--code-ink));
+  --hl-builtin: var(--hl-type);
+  --hl-meta: var(--code-muted);
+  --hl-punct: color-mix(in oklab, var(--code-ink) 80%, var(--code-muted));
+  --hl-attr: var(--hl-number);
   --demo: var(--forest);
-
-  --scrim: rgb(8 25 16 / 45%);
-}
-
-/* The code slab is dark green in both themes, as arm64 draws it. */
-:root {
-  --code-bg: #18392e;
-  --code-ink: #e8eddf;
-  --code-line: #355645;
-  --code-muted: #b2c7b3;
-  --code-button-line: #55725c;
-  --code-hover: #294837;
-  --code-gutter: #6f8d78;
-  --code-selection: #2f5a45;
-  --code-active-line: #1e4134;
-
-  /* Pass and fail text on the slab, such as console output. Both read at
-     4.5:1 or better on either slab shade. The --slab-* names are for apps
-     that defined them locally before the kit had these tokens. */
-  --code-ok: #b5d49b;
-  --code-error: #f0a49a;
+  --shadow: 0 14px 40px rgb(0 0 0 / 8%);
+  --radius: 10px;
+  --radius-sm: 5px;
+  --scrim: rgb(6 12 26 / 50%);
   --slab-ok: var(--code-ok);
   --slab-bad: var(--code-error);
-
-  /* Syntax colours on the slab. */
-  --hl-keyword: #efb48b;
-  --hl-string: #d7e4b9;
-  --hl-number: #e5a16e;
-  --hl-comment: #a8bea6;
-  --hl-title: #b6d3b2;
-  --hl-builtin: #9fd0bd;
-  --hl-type: #9fd0bd;
-  --hl-meta: #b2c7b3;
-  --hl-punct: #c3d1c0;
-  --hl-attr: #e7c9a0;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #15241e;
-    --surface: #1b2d25;
-    --surface-muted: #22372d;
-    --ink: #e9ecdf;
-    --muted: #a9b7a7;
-    --forest: #b6d3b2;
-    --forest-soft: #2a4033;
-    --accent: #e5a16e;
-    --accent-ink: #efb78e;
-    --accent-soft: #3b3025;
-    --line: #354a3b;
-    --strong-line: #53694f;
-    --error: #f0a49a;
-    --error-soft: #422c29;
-    --code-bg: #10281e;
-    --code-active-line: #163527;
-    --shadow: 0 14px 40px rgb(0 0 0 / 22%);
-    --series-1: #b6d3b2;
-    --series-2: #e5a16e;
-    --series-3: #8fb8dd;
-    --series-4: #c9a3e0;
-    --series-5: #f0a49a;
-    --series-6: #c3d98f;
+    --paper: #0a1226;
+    --surface: #101a33;
+    --surface-muted: #17233f;
+    --ink: #eaf0fb;
+    --muted: #9fb0cf;
+    --forest: #8ab4ff;
+    --forest-soft: #263656;
+    --accent: #ff6a55;
+    --accent-ink: #ff6a55;
+    --accent-soft: #402530;
+    --line: #293144;
+    --strong-line: #5f6677;
+    --error: #ff8a80;
+    --error-soft: #402c3a;
+    --code-bg: #060c1a;
+    --code-ink: #eaf0fb;
+    --code-muted: #8496ba;
+    --code-line: #2a303e;
+    --hl-keyword: #ff7a66;
+    --hl-string: #8fe0c0;
+    --hl-number: #ffcf66;
+    --hl-comment: #8496ba;
+    --hl-title: #8ab4ff;
+    --hl-type: #c0a8ff;
+    --series-1: #E69F00;
+    --series-2: #0072B2;
+    --series-3: #636363;
+    --series-4: #ff6a55;
+    --series-5: #3fd0b8;
+    --series-6: #c0a8ff;
+    --code-button-line: var(--code-line);
+    --code-gutter: var(--code-muted);
+    --code-hover: color-mix(in oklab, var(--code-bg) 88%, var(--code-ink));
+    --code-selection: color-mix(in oklab, var(--code-bg) 78%, var(--hl-title));
+    --code-active-line: color-mix(in oklab, var(--code-bg) 94%, var(--code-ink));
+    --code-ok: var(--hl-string);
+    --code-error: color-mix(in oklab, var(--error) 55%, var(--code-ink));
+    --hl-builtin: var(--hl-type);
+    --hl-meta: var(--code-muted);
+    --hl-punct: color-mix(in oklab, var(--code-ink) 80%, var(--code-muted));
+    --hl-attr: var(--hl-number);
+    --demo: var(--forest);
+    --shadow: 0 14px 40px rgb(0 0 0 / 35%);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #15241e;
-  --surface: #1b2d25;
-  --surface-muted: #22372d;
-  --ink: #e9ecdf;
-  --muted: #a9b7a7;
-  --forest: #b6d3b2;
-  --forest-soft: #2a4033;
-  --accent: #e5a16e;
-  --accent-ink: #efb78e;
-  --accent-soft: #3b3025;
-  --line: #354a3b;
-  --strong-line: #53694f;
-  --error: #f0a49a;
-  --error-soft: #422c29;
-  --code-bg: #10281e;
-  --code-active-line: #163527;
-  --shadow: 0 14px 40px rgb(0 0 0 / 22%);
-  --series-1: #b6d3b2;
-  --series-2: #e5a16e;
-  --series-3: #8fb8dd;
-  --series-4: #c9a3e0;
-  --series-5: #f0a49a;
-  --series-6: #c3d98f;
+  --paper: #0a1226;
+  --surface: #101a33;
+  --surface-muted: #17233f;
+  --ink: #eaf0fb;
+  --muted: #9fb0cf;
+  --forest: #8ab4ff;
+  --forest-soft: #263656;
+  --accent: #ff6a55;
+  --accent-ink: #ff6a55;
+  --accent-soft: #402530;
+  --line: #293144;
+  --strong-line: #5f6677;
+  --error: #ff8a80;
+  --error-soft: #402c3a;
+  --code-bg: #060c1a;
+  --code-ink: #eaf0fb;
+  --code-muted: #8496ba;
+  --code-line: #2a303e;
+  --hl-keyword: #ff7a66;
+  --hl-string: #8fe0c0;
+  --hl-number: #ffcf66;
+  --hl-comment: #8496ba;
+  --hl-title: #8ab4ff;
+  --hl-type: #c0a8ff;
+  --series-1: #E69F00;
+  --series-2: #0072B2;
+  --series-3: #636363;
+  --series-4: #ff6a55;
+  --series-5: #3fd0b8;
+  --series-6: #c0a8ff;
+  --code-button-line: var(--code-line);
+  --code-gutter: var(--code-muted);
+  --code-hover: color-mix(in oklab, var(--code-bg) 88%, var(--code-ink));
+  --code-selection: color-mix(in oklab, var(--code-bg) 78%, var(--hl-title));
+  --code-active-line: color-mix(in oklab, var(--code-bg) 94%, var(--code-ink));
+  --code-ok: var(--hl-string);
+  --code-error: color-mix(in oklab, var(--error) 55%, var(--code-ink));
+  --hl-builtin: var(--hl-type);
+  --hl-meta: var(--code-muted);
+  --hl-punct: color-mix(in oklab, var(--code-ink) 80%, var(--code-muted));
+  --hl-attr: var(--hl-number);
+  --demo: var(--forest);
+  --shadow: 0 14px 40px rgb(0 0 0 / 35%);
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"],
+  :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --paper: #fbfbfa;
+    --surface: #ffffff;
+    --surface-muted: #eef0f4;
+    --ink: #10131a;
+    --muted: #555c6b;
+    --forest: #0b3d91;
+    --forest-soft: #dee4ed;
+    --accent: #e0301a;
+    --accent-ink: #c62c16;
+    --accent-soft: #f8e3df;
+    --line: #dadbdb;
+    --strong-line: #a2a3a5;
+    --error: #b3261e;
+    --error-soft: #f2e1e0;
+    --code-bg: var(--surface-muted);
+    --code-ink: var(--ink);
+    --code-muted: var(--muted);
+    --code-line: var(--line);
+    --hl-keyword: var(--forest);
+    --hl-string: var(--accent-ink);
+    --hl-number: var(--accent-ink);
+    --hl-comment: var(--muted);
+    --hl-title: var(--ink);
+    --hl-type: var(--forest);
+    --series-1: #0072B2;
+    --series-2: #c675a2;
+    --series-3: #444444;
+    --series-4: #e76373;
+    --series-5: #0b3d91;
+    --series-6: #e0301a;
+    --code-button-line: var(--code-line);
+    --code-gutter: var(--code-muted);
+    --code-hover: color-mix(in oklab, var(--code-bg) 88%, var(--code-ink));
+    --code-selection: color-mix(in oklab, var(--code-bg) 78%, var(--hl-title));
+    --code-active-line: color-mix(in oklab, var(--code-bg) 94%, var(--code-ink));
+    --code-ok: var(--hl-string);
+    --code-error: color-mix(in oklab, var(--error) 55%, var(--code-ink));
+    --hl-builtin: var(--hl-type);
+    --hl-meta: var(--code-muted);
+    --hl-punct: color-mix(in oklab, var(--code-ink) 80%, var(--code-muted));
+    --hl-attr: var(--hl-number);
+    --demo: var(--forest);
+    --shadow: 0 14px 40px rgb(0 0 0 / 8%);
+  }
 }
 
 /*
  * Light code slab, for the printed book and for any block that opts in.
  *
  * Add class="code-light" or data-code="light" to a container to turn the
- * slabs inside it into light panels with their own syntax colours. In print,
- * the same palette applies to the whole page with no markup. Every colour
- * reads at 4.5:1 or better on the panel (#eeeee5) and on white.
+ * slabs inside it into light panels with their own syntax colours. Every
+ * colour reads at 4.5:1 or better on the panel (#eef0f4) and on white.
  *
  * The values are fixed hex rather than palette variables, so the panel stays
  * light even when the page theme is dark. The alias names are restated here
@@ -157,30 +234,30 @@
  */
 .code-light,
 [data-code="light"] {
-  --code-bg: #eeeee5;
-  --code-ink: #263e33;
-  --code-line: #d9ddd1;
-  --code-muted: #5a675c;
-  --code-button-line: #b8c2b3;
-  --code-hover: #e3e4d9;
-  --code-gutter: #5a675c;
-  --code-selection: #dfe6d6;
-  --code-active-line: #e5e6dc;
-  --code-ok: #3d6a1f;
-  --code-error: #a33832;
+  --code-bg: #eef0f4;
+  --code-ink: #10131a;
+  --code-line: #dadbdb;
+  --code-muted: #555c6b;
+  --code-button-line: #a2a3a5;
+  --code-hover: #e3e6ec;
+  --code-gutter: #555c6b;
+  --code-selection: #dee4ed;
+  --code-active-line: #e5e8ee;
+  --code-ok: #1c6b3a;
+  --code-error: #b3261e;
   --slab-ok: var(--code-ok);
   --slab-bad: var(--code-error);
 
-  --hl-keyword: #97512b;
-  --hl-string: #4f6d26;
-  --hl-number: #9c5424;
-  --hl-comment: #5a675c;
-  --hl-title: #1d4939;
-  --hl-builtin: #386790;
-  --hl-type: #386790;
-  --hl-meta: #5a675c;
-  --hl-punct: #263e33;
-  --hl-attr: #82508f;
+  --hl-keyword: #0b3d91;
+  --hl-string: #0b6b4d;
+  --hl-number: #a3320f;
+  --hl-comment: #555c6b;
+  --hl-title: #0b3d91;
+  --hl-builtin: #5b3fa8;
+  --hl-type: #5b3fa8;
+  --hl-meta: #555c6b;
+  --hl-punct: #10131a;
+  --hl-attr: #8a4b00;
 
   --syn-keyword: var(--hl-keyword);
   --syn-string: var(--hl-string);
@@ -189,37 +266,6 @@
   --syn-function: var(--hl-title);
   --syn-type: var(--hl-type);
   --syn-punct: var(--hl-punct);
-}
-
-/* Print: the light palette on the whole page. The selector list matches the
-   dark-theme blocks above, and this block comes after them, so it wins in a
-   dark theme too. */
-@media print {
-  :root,
-  :root[data-theme="dark"],
-  :root:not([data-theme="light"]) {
-    --code-bg: #eeeee5;
-    --code-ink: #263e33;
-    --code-line: #d9ddd1;
-    --code-muted: #5a675c;
-    --code-button-line: #b8c2b3;
-    --code-hover: #e3e4d9;
-    --code-gutter: #5a675c;
-    --code-selection: #dfe6d6;
-    --code-active-line: #e5e6dc;
-    --code-ok: #3d6a1f;
-    --code-error: #a33832;
-    --hl-keyword: #97512b;
-    --hl-string: #4f6d26;
-    --hl-number: #9c5424;
-    --hl-comment: #5a675c;
-    --hl-title: #1d4939;
-    --hl-builtin: #386790;
-    --hl-type: #386790;
-    --hl-meta: #5a675c;
-    --hl-punct: #263e33;
-    --hl-attr: #82508f;
-  }
 }
 
 /*
@@ -274,7 +320,7 @@
   --syn-punct: var(--hl-punct);
   --hl-a: var(--series-1);
   --hl-b: var(--series-3);
-  /* The same terracotta as the figures' highlight (--series-2) in both
+  /* The same colour as the figures' highlight (--series-2) in both
      themes. Apps should not redefine it. */
   --hl-c: var(--series-2);
   --hl-d: var(--series-4);

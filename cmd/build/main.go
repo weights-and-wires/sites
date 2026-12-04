@@ -61,6 +61,8 @@ type Assets struct {
 	Harness  string
 	EditorJS string
 	DivesJS  string
+	// FontBody is the hashed path (under /assets/) of the body face, for a preload.
+	FontBody string
 }
 
 // Page is the data every template gets.
@@ -87,16 +89,18 @@ type HubView struct {
 	Stages       []StageView
 	Courses      []CourseView
 	TotalLessons int
+	Map          template.HTML // the transit map SVG, see metro.go
 }
 
-// StageView is one step of the roadmap strip.
+// StageView is one line of the hub map: a stage and its courses.
 type StageView struct {
 	content.Stage
 	Number  string
+	Line    int // 1-based line number, the --series-N colour
 	Courses []CourseView
 }
 
-// CourseView is one hub card.
+// CourseView is one hub course: a station on the map and a row in the list.
 type CourseView struct {
 	content.Course
 	Number     string
@@ -302,7 +306,7 @@ func (b *builder) hubView(hub content.Hub, paths []content.Path) HubView {
 		v.Courses = append(v.Courses, cv)
 	}
 	for i, st := range hub.Stages {
-		sv := StageView{Stage: st, Number: fmt.Sprintf("%02d", i+1)}
+		sv := StageView{Stage: st, Number: fmt.Sprintf("%02d", i+1), Line: i + 1}
 		for _, cv := range v.Courses {
 			if cv.Stage == st.ID {
 				sv.Courses = append(sv.Courses, cv)
@@ -310,6 +314,7 @@ func (b *builder) hubView(hub content.Hub, paths []content.Path) HubView {
 		}
 		v.Stages = append(v.Stages, sv)
 	}
+	v.Map = metroMap(v.Stages)
 	return v
 }
 
@@ -318,7 +323,12 @@ func (b *builder) hubView(hub content.Hub, paths []content.Path) HubView {
 func (b *builder) writeAssets(site string, math bool) (Assets, error) {
 	var css bytes.Buffer
 	css.WriteString("@layer base, components, site;\n")
-	for _, f := range []string{"ui/tokens.css", "ui/type.css", "ui/components.css", "static/site.css"} {
+	fontCSS, fontFiles, fontBody, err := b.fonts()
+	if err != nil {
+		return Assets{}, err
+	}
+	css.WriteString(fontCSS)
+	for _, f := range []string{"ui/tokens.css", "ui/type.css", "ui/components.css", "static/site.css", "static/course.css"} {
 		data, err := os.ReadFile(filepath.Join(b.root, f))
 		if err != nil {
 			return Assets{}, err
@@ -343,7 +353,11 @@ func (b *builder) writeAssets(site string, math bool) (Assets, error) {
 		ThemeJS: hashed("theme", ".js", theme),
 		Favicon: hashed("favicon", ".svg", favicon),
 	}
+	a.FontBody = fontBody
 	files := map[string][]byte{a.CSS: css.Bytes(), a.ThemeJS: theme, a.Favicon: favicon}
+	for name, data := range fontFiles {
+		files[name] = data
+	}
 	if site == "courses" {
 		data, err := os.ReadFile(filepath.Join(b.root, "static/hub.js"))
 		if err != nil {
