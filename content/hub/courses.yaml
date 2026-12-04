@@ -137,6 +137,18 @@ courses:
     glob: "content/lessons/*.md"
     progress: true
     paths: [rl-to-rlhf-to-reasoning]
+  - id: rl-stats
+    mark: RLS
+    name: RL, read as statistics
+    url: https://rl-stats.ifkash.dev/
+    blurb: "A short course that reads reinforcement learning as estimation: UCB as a confidence bound, TD as a biased estimator, baselines as control variates, RLHF as Bradley–Terry plus a prior. Each chapter runs a NumPy experiment."
+    lessons: 11
+    unit: chapters
+    stage: applied
+    order: 10
+    tracks: [rl, statistics]
+    repo: weights-and-wires/rl-stats
+    glob: "content/chapters/*.md"
   - id: speech
     mark: SP
     name: Speech and audio
@@ -145,7 +157,7 @@ courses:
     lessons: 65
     unit: lessons
     stage: applied
-    order: 10
+    order: 11
     tracks: [speech, audio]
     repo: weights-and-wires/speech
     glob: "content/lessons/*.md"
