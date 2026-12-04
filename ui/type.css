@@ -1,6 +1,15 @@
 /*
- * Type for every ifkash.dev course site. No webfonts: system stacks only, as
- * arm64 and tpu do. Serif for ideas, sans for interface, mono for metadata.
+ * Type for every ifkash.dev course site. The kit ships system stacks only and
+ * loads no webfonts. A course overrides --sans, --serif and --mono (usually to
+ * var(--font-body), var(--font-display) and var(--font-mono)) in its own
+ * theme/course.css, loaded after this file. Serif for ideas, sans for
+ * interface, mono for metadata.
+ *
+ * Knobs a course may set, each with the kit value as its fallback:
+ * --heading-weight (500), --heading-tracking (-0.035em), --prose-leading
+ * (--prose-line, 1.8), --h1-size (clamp(35px, 3.6vw, 51px)), --radius.
+ * Kicker style: put kicker-prompt, kicker-tag, kicker-smallcaps, kicker-rule or
+ * kicker-mono on <html> or <body>.
  *
  * Body prose is 16px, not the references' 14 to 15px, because course chapters
  * are long and full of math. Rules sit in the base layer so that Tailwind
@@ -16,7 +25,6 @@
   --prose-line: 1.8;
   --measure: 740px;
   --rail-width: 252px;
-  --heading-tracking: -0.035em;
   --kicker-size: 10px;
   --kicker-tracking: 0.14em;
 }
@@ -57,7 +65,7 @@
     max-width: var(--measure);
     color: var(--ink);
     font-size: var(--prose-size);
-    line-height: var(--prose-line);
+    line-height: var(--prose-leading, var(--prose-line));
     overflow-wrap: break-word;
   }
 
@@ -65,14 +73,14 @@
   .prose h2,
   .display {
     font-family: var(--serif);
-    font-weight: 500;
-    letter-spacing: var(--heading-tracking);
+    font-weight: var(--heading-weight, 500);
+    letter-spacing: var(--heading-tracking, -0.035em);
     line-height: 1.15;
     color: var(--ink);
   }
 
   .prose h1 {
-    font-size: clamp(35px, 3.6vw, 51px);
+    font-size: var(--h1-size, clamp(35px, 3.6vw, 51px));
     margin: 0 0 0.5em;
   }
 
@@ -107,7 +115,7 @@
   .prose :not(pre) > code {
     padding: 2px 5px;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: var(--radius-sm, 4px);
     background: var(--surface-muted);
     font-size: 0.88em;
     overflow-wrap: anywhere;
@@ -150,6 +158,69 @@
     font-weight: 500;
     letter-spacing: var(--kicker-tracking);
     text-transform: uppercase;
+  }
+
+  /* Kicker variants. Add one class to <html> or <body>; with none, the
+     default above (mono uppercase) applies. */
+  .kicker-mono .kicker {
+    font-family: var(--mono);
+    font-size: var(--kicker-size);
+    font-weight: 600;
+    letter-spacing: var(--kicker-tracking);
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  .kicker-prompt .kicker {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+  }
+
+  .kicker-prompt .kicker::before {
+    content: "$ ";
+    color: var(--accent-ink);
+  }
+
+  .kicker-tag .kicker {
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.2em 0.65em;
+    border-radius: var(--radius, 6px);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-family: var(--font-label, var(--sans));
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .kicker-smallcaps .kicker {
+    font-family: var(--font-label, var(--sans));
+    font-size: 1.05em;
+    font-weight: 600;
+    font-variant: all-small-caps;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    color: var(--muted);
+  }
+
+  .kicker-rule .kicker {
+    width: fit-content;
+    max-width: 100%;
+    min-width: 2.5rem;
+    padding-top: 0.35em;
+    border-top: 3px solid var(--accent);
+    color: var(--ink);
+    font-family: var(--font-label, var(--sans));
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: none;
   }
 
   .meta {

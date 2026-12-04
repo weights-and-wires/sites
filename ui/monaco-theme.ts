@@ -1,17 +1,27 @@
 /**
- * Monaco themes that match the dark-green code slab in components.css.
+ * Monaco themes that match the code slab in components.css.
  *
- * The editor is a slab in both page themes, as arm64 draws its code blocks,
- * so the light and dark themes differ only in the background shade. The hex
- * values mirror the --code-* and --hl-* tokens in tokens.css. Change both
- * files together.
+ * The colours are NOT hard-coded. They are read from the page's CSS variables
+ * (--code-*, --hl-*) at runtime, so one implementation serves every course
+ * and follows the course's theme/course.css, light or dark. The NASA Manual
+ * values in `defaultSlab` are only the fallback for a missing variable and
+ * for non-browser environments.
  *
  * Usage:
  *
  *   import * as monaco from "monaco-editor/editor/editor.api";
- *   import { defineSlabThemes } from "../ui/monaco-theme";
+ *   import { defineSlabThemes, watchSlabTheme } from "../ui/monaco-theme";
+ *
+ *   // When the editor mounts: read the variables and register both themes.
  *   const THEMES = defineSlabThemes(monaco.editor);
  *   // THEMES.light and THEMES.dark are the theme names to pass to Monaco.
+ *
+ *   // Once, so a theme switch re-reads the variables and re-applies the theme:
+ *   const stop = watchSlabTheme(monaco.editor, THEMES);
+ *
+ * Both calls re-read the variables each time they run, so calling
+ * defineSlabThemes() again (for example in an effect keyed on the page theme)
+ * also works. Monaco repaints when a theme is redefined while it is active.
  */
 
 /** The subset of monaco.editor that this module calls. */
@@ -25,120 +35,233 @@ export interface MonacoThemeHost {
       colors: Record<string, string>;
     },
   ): void;
+  setTheme?(name: string): void;
 }
 
-export const slab = {
-  light: {
-    background: "#18392e",
-    activeLine: "#1e4134",
-  },
-  dark: {
-    background: "#10281e",
-    activeLine: "#163527",
-  },
-  ink: "#e8eddf",
-  line: "#355645",
-  muted: "#b2c7b3",
-  gutter: "#6f8d78",
-  selection: "#2f5a45",
-  cursor: "#efb48b",
-  keyword: "#efb48b",
-  string: "#d7e4b9",
-  number: "#e5a16e",
-  comment: "#a8bea6",
-  title: "#b6d3b2",
-  type: "#9fd0bd",
-  punct: "#c3d1c0",
-  error: "#f0a49a",
-  // Bracket pair colours, cycled by nesting depth. They reuse the syntax
-  // hues so brackets sit in the same palette as the code around them.
-  brackets: ["#efb48b", "#b6d3b2", "#9fd0bd", "#e7c9a0", "#d7e4b9", "#c9a3e0"],
-} as const;
+export interface Slab {
+  background: string;
+  activeLine: string;
+  ink: string;
+  line: string;
+  muted: string;
+  gutter: string;
+  selection: string;
+  cursor: string;
+  keyword: string;
+  string: string;
+  number: string;
+  comment: string;
+  title: string;
+  type: string;
+  punct: string;
+  error: string;
+  ok: string;
+  brackets: string[];
+}
+
+/** NASA Manual (kit default) fallbacks, light page. */
+export const defaultSlab: Slab = {
+  background: "#0f1a33",
+  activeLine: "#141f3a",
+  ink: "#eaf0fb",
+  line: "#323c53",
+  muted: "#93a4c6",
+  gutter: "#93a4c6",
+  selection: "#26416f",
+  cursor: "#ff7a66",
+  keyword: "#ff7a66",
+  string: "#8fe0c0",
+  number: "#ffcf66",
+  comment: "#93a4c6",
+  title: "#7fb0ff",
+  type: "#c0a8ff",
+  punct: "#cdd8ee",
+  error: "#ff9d92",
+  ok: "#8fe0c0",
+  brackets: ["#ff7a66", "#7fb0ff", "#c0a8ff", "#ffcf66", "#8fe0c0", "#c0a8ff"],
+};
+
+/** Resolve any CSS colour (var(), color-mix(), oklab ...) to "#rrggbb". */
+function resolveColor(expr: string, probe: HTMLElement, ctx: CanvasRenderingContext2D | null): string | null {
+  if (!expr) return null;
+  probe.style.color = "";
+  probe.style.color = expr;
+  const computed = getComputedStyle(probe).color;
+  if (!computed || !ctx) return null;
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.fillStyle = "#000";
+  ctx.fillStyle = computed;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+  const hex = (n: number) => n.toString(16).padStart(2, "0");
+  return `#${hex(r)}${hex(g)}${hex(b)}`;
+}
+
+/**
+ * Reads --code-* and --hl-* from `el` (default <html>) and returns a Slab.
+ * Missing or unparseable variables fall back to `defaultSlab`. Safe to call
+ * on the server: it returns the defaults.
+ */
+export function readSlab(el: HTMLElement | undefined = typeof document === "undefined" ? undefined : document.documentElement): Slab {
+  if (!el || typeof getComputedStyle === "undefined") return defaultSlab;
+  const probe = document.createElement("span");
+  probe.style.display = "none";
+  el.appendChild(probe);
+  let ctx: CanvasRenderingContext2D | null = null;
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    ctx = canvas.getContext("2d", { willReadFrequently: true });
+  } catch {
+    ctx = null;
+  }
+  const cs = getComputedStyle(el);
+  const get = (name: string, fallback: string) => {
+    const raw = cs.getPropertyValue(name).trim();
+    return resolveColor(raw ? `var(${name})` : "", probe, ctx) ?? fallback;
+  };
+  const d = defaultSlab;
+  const slab: Slab = {
+    background: get("--code-bg", d.background),
+    activeLine: get("--code-active-line", d.activeLine),
+    ink: get("--code-ink", d.ink),
+    line: get("--code-line", d.line),
+    muted: get("--code-muted", d.muted),
+    gutter: get("--code-gutter", d.gutter),
+    selection: get("--code-selection", d.selection),
+    cursor: get("--hl-keyword", d.cursor),
+    keyword: get("--hl-keyword", d.keyword),
+    string: get("--hl-string", d.string),
+    number: get("--hl-number", d.number),
+    comment: get("--hl-comment", d.comment),
+    title: get("--hl-title", d.title),
+    type: get("--hl-type", d.type),
+    punct: get("--hl-punct", d.punct),
+    error: get("--code-error", d.error),
+    ok: get("--code-ok", d.ok),
+    brackets: [],
+  };
+  slab.brackets = [slab.keyword, slab.title, slab.type, slab.number, slab.string, get("--hl-attr", slab.type)];
+  probe.remove();
+  return slab;
+}
 
 const strip = (hex: string) => hex.replace("#", "");
 
-function rules() {
+function rules(s: Slab) {
   return [
-    { token: "", foreground: strip(slab.ink) },
-    { token: "keyword", foreground: strip(slab.keyword) },
-    { token: "string", foreground: strip(slab.string) },
-    { token: "string.escape", foreground: strip(slab.number) },
-    { token: "comment", foreground: strip(slab.comment), fontStyle: "italic" },
-    { token: "number", foreground: strip(slab.number) },
-    { token: "type", foreground: strip(slab.type) },
-    { token: "type.identifier", foreground: strip(slab.type) },
-    { token: "delimiter", foreground: strip(slab.punct) },
-    { token: "identifier", foreground: strip(slab.ink) },
-    { token: "predefined", foreground: strip(slab.title) },
+    { token: "", foreground: strip(s.ink) },
+    { token: "keyword", foreground: strip(s.keyword) },
+    { token: "string", foreground: strip(s.string) },
+    { token: "string.escape", foreground: strip(s.number) },
+    { token: "comment", foreground: strip(s.comment), fontStyle: "italic" },
+    { token: "number", foreground: strip(s.number) },
+    { token: "type", foreground: strip(s.type) },
+    { token: "type.identifier", foreground: strip(s.type) },
+    { token: "delimiter", foreground: strip(s.punct) },
+    { token: "identifier", foreground: strip(s.ink) },
+    { token: "predefined", foreground: strip(s.title) },
   ];
 }
 
-function colors(shade: { background: string; activeLine: string }) {
+function colors(s: Slab) {
   return {
-    "editor.background": shade.background,
-    "editor.foreground": slab.ink,
-    "editorCursor.foreground": slab.cursor,
-    "editor.lineHighlightBackground": shade.activeLine,
+    "editor.background": s.background,
+    "editor.foreground": s.ink,
+    "editorCursor.foreground": s.cursor,
+    "editor.lineHighlightBackground": s.activeLine,
     "editor.lineHighlightBorder": "#00000000",
-    "editor.selectionBackground": slab.selection,
-    "editor.inactiveSelectionBackground": `${slab.selection}99`,
-    "editor.selectionHighlightBackground": `${slab.selection}80`,
-    "editor.wordHighlightBackground": `${slab.selection}66`,
-    "editor.findMatchBackground": "#e5a16e66",
-    "editor.findMatchHighlightBackground": "#e5a16e33",
-    "editorLineNumber.foreground": slab.gutter,
-    "editorLineNumber.activeForeground": slab.muted,
-    "editorIndentGuide.background1": `${slab.line}`,
-    "editorIndentGuide.activeBackground1": slab.gutter,
-    "editorWhitespace.foreground": slab.line,
-    "editorBracketMatch.background": `${slab.selection}80`,
-    "editorBracketMatch.border": slab.muted,
-    "editorBracketHighlight.foreground1": slab.brackets[0],
-    "editorBracketHighlight.foreground2": slab.brackets[1],
-    "editorBracketHighlight.foreground3": slab.brackets[2],
-    "editorBracketHighlight.foreground4": slab.brackets[3],
-    "editorBracketHighlight.foreground5": slab.brackets[4],
-    "editorBracketHighlight.foreground6": slab.brackets[5],
-    "editorBracketHighlight.unexpectedBracket.foreground": slab.error,
-    "editorBracketPairGuide.background1": `${slab.brackets[0]}55`,
-    "editorBracketPairGuide.background2": `${slab.brackets[1]}55`,
-    "editorBracketPairGuide.background3": `${slab.brackets[2]}55`,
-    "editorBracketPairGuide.activeBackground1": slab.brackets[0],
-    "editorBracketPairGuide.activeBackground2": slab.brackets[1],
-    "editorBracketPairGuide.activeBackground3": slab.brackets[2],
-    "editorGutter.background": shade.background,
-    "editorWidget.background": shade.activeLine,
-    "editorWidget.border": slab.line,
-    "editorSuggestWidget.background": shade.activeLine,
-    "editorSuggestWidget.border": slab.line,
-    "editorSuggestWidget.selectedBackground": slab.selection,
-    "scrollbarSlider.background": `${slab.gutter}55`,
-    "scrollbarSlider.hoverBackground": `${slab.gutter}88`,
-    "scrollbarSlider.activeBackground": `${slab.gutter}aa`,
+    "editor.selectionBackground": s.selection,
+    "editor.inactiveSelectionBackground": `${s.selection}99`,
+    "editor.selectionHighlightBackground": `${s.selection}80`,
+    "editor.wordHighlightBackground": `${s.selection}66`,
+    "editor.findMatchBackground": `${s.number}66`,
+    "editor.findMatchHighlightBackground": `${s.number}33`,
+    "editorLineNumber.foreground": s.gutter,
+    "editorLineNumber.activeForeground": s.muted,
+    "editorIndentGuide.background1": s.line,
+    "editorIndentGuide.activeBackground1": s.gutter,
+    "editorWhitespace.foreground": s.line,
+    "editorBracketMatch.background": `${s.selection}80`,
+    "editorBracketMatch.border": s.muted,
+    "editorBracketHighlight.foreground1": s.brackets[0],
+    "editorBracketHighlight.foreground2": s.brackets[1],
+    "editorBracketHighlight.foreground3": s.brackets[2],
+    "editorBracketHighlight.foreground4": s.brackets[3],
+    "editorBracketHighlight.foreground5": s.brackets[4],
+    "editorBracketHighlight.foreground6": s.brackets[5],
+    "editorBracketHighlight.unexpectedBracket.foreground": s.error,
+    "editorBracketPairGuide.background1": `${s.brackets[0]}55`,
+    "editorBracketPairGuide.background2": `${s.brackets[1]}55`,
+    "editorBracketPairGuide.background3": `${s.brackets[2]}55`,
+    "editorBracketPairGuide.activeBackground1": s.brackets[0],
+    "editorBracketPairGuide.activeBackground2": s.brackets[1],
+    "editorBracketPairGuide.activeBackground3": s.brackets[2],
+    "editorGutter.background": s.background,
+    "editorWidget.background": s.activeLine,
+    "editorWidget.border": s.line,
+    "editorSuggestWidget.background": s.activeLine,
+    "editorSuggestWidget.border": s.line,
+    "editorSuggestWidget.selectedBackground": s.selection,
+    "scrollbarSlider.background": `${s.gutter}55`,
+    "scrollbarSlider.hoverBackground": `${s.gutter}88`,
+    "scrollbarSlider.activeBackground": `${s.gutter}aa`,
   };
 }
 
 /**
- * Registers the two slab themes and returns their names.
+ * Registers the two slab themes from the page's CSS variables and returns
+ * their names. Call it when the editor mounts and again when the page theme
+ * changes (or let watchSlabTheme do that).
+ *
+ * The slab tokens are theme-aware, so both names get the palette of the
+ * CURRENT page theme; "slab-light" and "slab-dark" stay as two names so that
+ * existing apps that pick a name per theme keep working.
  *
  * @param editor `monaco.editor`, or any object with a compatible defineTheme.
  * @param names Theme names to register. Defaults to "slab-light" and "slab-dark".
+ * @param el Element to read the variables from. Defaults to <html>.
  */
 export function defineSlabThemes(
   editor: MonacoThemeHost,
   names: { light: string; dark: string } = { light: "slab-light", dark: "slab-dark" },
+  el?: HTMLElement,
 ) {
-  editor.defineTheme(names.light, {
-    base: "vs-dark",
-    inherit: true,
-    rules: rules(),
-    colors: colors(slab.light),
-  });
-  editor.defineTheme(names.dark, {
-    base: "vs-dark",
-    inherit: true,
-    rules: rules(),
-    colors: colors(slab.dark),
-  });
+  const slab = el ? readSlab(el) : readSlab();
+  for (const name of [names.light, names.dark]) {
+    editor.defineTheme(name, { base: "vs-dark", inherit: true, rules: rules(slab), colors: colors(slab) });
+  }
   return names;
+}
+
+/**
+ * Re-reads the CSS variables and redefines the themes whenever the page theme
+ * changes: the "ifkash:themechange" event from theme.js, or a change to the
+ * data-theme / class attribute on <html>. If `editor.setTheme` exists, the
+ * active theme is re-applied so open editors repaint. Returns a function that
+ * stops watching.
+ *
+ * @param current Optional: the Monaco theme name to re-apply. Defaults to
+ *   names.dark when <html data-theme="dark">, else names.light.
+ */
+export function watchSlabTheme(
+  editor: MonacoThemeHost,
+  names: { light: string; dark: string } = { light: "slab-light", dark: "slab-dark" },
+  current?: () => string,
+): () => void {
+  if (typeof document === "undefined") return () => {};
+  const refresh = () => {
+    defineSlabThemes(editor, names);
+    if (editor.setTheme) {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      editor.setTheme(current ? current() : dark ? names.dark : names.light);
+    }
+  };
+  document.addEventListener("ifkash:themechange", refresh);
+  const observer = new MutationObserver(refresh);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  return () => {
+    document.removeEventListener("ifkash:themechange", refresh);
+    observer.disconnect();
+  };
 }

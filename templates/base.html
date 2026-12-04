@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f6f0">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1226" media="(prefers-color-scheme: dark)">
 <title>{{.Title}}</title>
 <meta name="description" content="{{.Description}}">
-<link rel="icon" href="/assets/{{.Assets.Favicon}}" type="image/svg+xml">
+{{if .Assets.FontBody}}<link rel="preload" href="/assets/{{.Assets.FontBody}}" as="font" type="font/woff2" crossorigin>
+{{end}}<link rel="icon" href="/assets/{{.Assets.Favicon}}" type="image/svg+xml">
 <script src="/assets/{{.Assets.ThemeJS}}"></script>
 <link rel="stylesheet" href="/assets/{{.Assets.CSS}}">
 {{if .Math}}<link rel="stylesheet" href="/assets/katex/katex.min.css">{{end}}
 {{block "head" .}}{{end}}
 </head>
-<body class="site-{{.Site.ID}}"{{if .Assets.WorkerJS}} data-worker-url="/assets/{{.Assets.WorkerJS}}" data-harness-url="/assets/{{.Assets.Harness}}"{{end}}>
+<body class="site-{{.Site.ID}} kicker-rule"{{if .Assets.WorkerJS}} data-worker-url="/assets/{{.Assets.WorkerJS}}" data-harness-url="/assets/{{.Assets.Harness}}"{{end}}>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="/" aria-label="{{.Site.Name}} home">

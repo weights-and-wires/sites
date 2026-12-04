@@ -5,37 +5,38 @@
     <h1>{{.Title}}</h1>
     <p class="lede">{{.Lede}}</p>
     <div class="hero-actions">
-      <a class="button button-primary" href="#roadmap">See the roadmap</a>
+      <a class="button button-primary roadmap-main" href="#roadmap">See the roadmap</a>
+      <a class="button button-primary roadmap-alt" href="#all-courses">Pick a course</a>
     </div>
     <div class="hero-meta"><span>{{len .Courses}} courses</span><span>{{.TotalLessons}} lessons and chapters</span><span>Reading is open to everyone</span><span>Exercises and labs need a sign-in. Accounts are given out by the course owner.</span></div>
   </div>
 </section>
 
 <section id="roadmap" class="roadmap" aria-labelledby="roadmap-title">
-  <div class="section-heading"><div><span class="kicker">Learning roadmap</span><h2 id="roadmap-title">A suggested order</h2></div><p>Start anywhere you like. Each stage builds on the one before it.</p></div>
-  <ol class="roadmap-strip">
-  {{range .Stages}}<li class="roadmap-stage roadmap-{{.ID}}">
-    <span class="roadmap-number">{{.Number}}</span>
-    <h3>{{.Label}}</h3>
-    <p>{{.Note}}</p>
-    <ul>{{range .Courses}}<li><a href="{{.URL}}">{{.Name}}</a></li>{{end}}</ul>
-  </li>{{end}}
-  </ol>
+  <div class="section-heading"><div><span class="kicker">Learning roadmap</span><h2 id="roadmap-title">A suggested order</h2></div><p>Start anywhere you like. Each line is a stage and builds on the one before it.</p></div>
+  <div class="metro" data-metro>{{.Map}}</div>
 </section>
 
-<section aria-labelledby="all-courses">
-  <div class="section-heading"><div><span class="kicker">All courses</span><h2 id="all-courses">Pick a course</h2></div><p>Counts come from each course's content at build time.</p></div>
-  <div class="module-grid">
-  {{range .Courses}}<article class="module-card hub-card"{{with .ProgressURL}} data-progress-url="{{.}}"{{end}}>
-    <div class="module-card-header"><span class="module-number">{{.Number}} · {{.StageLabel}}</span><span class="module-icon" aria-hidden="true">{{.Mark}}</span></div>
-    <h3><a href="{{.URL}}">{{.Name}}</a></h3>
-    <p>{{.Blurb}}</p>
-    {{if .Tracks}}<ul class="track-list" aria-label="Topics">{{range .Tracks}}<li class="chip">{{.}}</li>{{end}}</ul>{{end}}
-    {{if .Paths}}<div class="path-links"><span class="kicker">Read alongside</span><ul>{{range .Paths}}<li><a href="https://papers.ifkash.dev/paths/{{.ID}}/">{{.Title}}</a></li>{{end}}</ul></div>{{end}}
-    {{if .ProgressURL}}<div class="hub-progress" data-progress-out aria-live="polite"></div>
-    {{end}}<div class="module-card-footer"><span class="module-count">{{if .Count}}{{.Count}} {{.Unit}}{{end}}</span><span class="module-arrow" aria-hidden="true">→</span></div>
-  </article>{{end}}
-  </div>
+<section id="all-courses" class="course-index" aria-labelledby="all-courses-title">
+  <div class="section-heading"><div><span class="kicker">All courses</span><h2 id="all-courses-title">Pick a course</h2></div><p>Counts come from each course's content at build time.</p></div>
+  {{range .Stages}}{{if .Courses}}<div class="course-line line-{{.Line}}" aria-labelledby="stage-{{.ID}}">
+    <h3 class="course-line-head" id="stage-{{.ID}}"><span class="line-swatch" aria-hidden="true"></span><span class="line-number">Line {{.Number}}</span> {{.Label}}<span class="line-note">{{.Note}}</span></h3>
+    <ol class="course-list">
+    {{range .Courses}}<li class="course-row"{{with .ProgressURL}} data-progress-url="{{.}}"{{end}} data-course="{{.ID}}">
+      <span class="course-mark" aria-hidden="true">{{.Mark}}</span>
+      <div class="course-main">
+        <h4><a href="{{.URL}}">{{.Name}}</a></h4>
+        <p>{{.Blurb}}</p>
+        {{if .Paths}}<div class="path-links"><span class="kicker">Read alongside</span><ul>{{range .Paths}}<li><a href="https://papers.ifkash.dev/paths/{{.ID}}/">{{.Title}}</a></li>{{end}}</ul></div>{{end}}
+      </div>
+      <div class="course-meta">
+        <span class="course-count">{{if .Count}}{{.Count}} {{.Unit}}{{end}}</span>
+        {{if .Tracks}}<ul class="track-list" aria-label="Topics">{{range .Tracks}}<li class="chip">{{.}}</li>{{end}}</ul>{{end}}
+        {{if .ProgressURL}}<div class="hub-progress" data-progress-out aria-live="polite"></div>{{end}}
+      </div>
+    </li>{{end}}
+    </ol>
+  </div>{{end}}{{end}}
 </section>
 {{end}}{{end}}
 
