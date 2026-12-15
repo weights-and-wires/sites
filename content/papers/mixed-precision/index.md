@@ -16,9 +16,9 @@ prereqs: []
 background: [ieee-754-floating-point, underflow-and-overflow]
 course_links:
   - title: "Training kernels"
-    url: "https://gpu.ifkash.dev/c/19-training-kernels"
+    url: "https://gpu.dotslasha.in/c/19-training-kernels"
   - title: "Floating point on the GPU"
-    url: "https://gpu.ifkash.dev/c/09-floating-point-on-the-gpu"
+    url: "https://gpu.dotslasha.in/c/09-floating-point-on-the-gpu"
 self_check:
   - q: 'What are the smallest positive subnormal and the largest finite values of FP16? What does `np.float16(1e-8)` return?'
     a: 'The smallest subnormal is $2^{-24} \approx 5.96 \times 10^{-8}$, and the largest finite value is 65,504. The value $10^{-8}$ is below $2^{-25}$, which is half of the smallest subnormal, so it rounds to 0.'

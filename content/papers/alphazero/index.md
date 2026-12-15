@@ -18,11 +18,11 @@ prereqs:
 background: [self-play, puct]
 course_links:
   - title: "AlphaZero: learning from self-play"
-    url: "https://rl.ifkash.dev/lessons/062-alphazero-self-play"
+    url: "https://rl.dotslasha.in/lessons/062-alphazero-self-play"
   - title: "Monte Carlo tree search"
-    url: "https://rl.ifkash.dev/lessons/022-monte-carlo-tree-search"
+    url: "https://rl.dotslasha.in/lessons/022-monte-carlo-tree-search"
   - title: "Many agents and self-play"
-    url: "https://rl.ifkash.dev/lessons/061-multi-agent-and-self-play"
+    url: "https://rl.dotslasha.in/lessons/061-multi-agent-and-self-play"
 self_check:
   - q: 'AlphaGo trained its policy network with $z_t \nabla \log p_\rho(a_t \mid s_t)$, a single sampled move scaled by the game outcome. What does AlphaZero train the policy head on instead, and what is the gradient of that loss with respect to the logits?'
     a: 'The head is trained on the search policy $\pi_t$ with the cross-entropy term $-\pi^\top \log p$ of Equation 1. For a softmax head the gradient with respect to the logits is $p - \pi$. Each position supplies a full distribution over moves, and not one sampled move with a $\pm 1$ weight, so the signal is much less noisy. The outcome $z$ trains only the value head.'

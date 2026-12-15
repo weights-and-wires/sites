@@ -18,9 +18,9 @@ prereqs:
 background: [complex-numbers-and-rotations, dot-products]
 course_links:
   - title: "Position encodings: sinusoidal clocks and rotary embeddings"
-    url: "https://ml.ifkash.dev/lessons/062-position-encodings"
+    url: "https://ml.dotslasha.in/lessons/062-position-encodings"
   - title: "Rotary position embeddings"
-    url: "https://qwen.ifkash.dev/c/05-rotary-embeddings"
+    url: "https://qwen.dotslasha.in/c/05-rotary-embeddings"
 self_check:
   - q: 'Rotate the vector $[1, 0]$ by an angle $a$, and rotate another copy of $[1, 0]$ by an angle $b$. What is the dot product of the two results?'
     a: 'The results are $[\cos a, \sin a]$ and $[\cos b, \sin b]$, so the dot product is $\cos a \cos b + \sin a \sin b = \cos(a - b)$. It depends only on the difference of the angles, which is the fact RoPE builds on.'

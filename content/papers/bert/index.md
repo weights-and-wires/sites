@@ -18,11 +18,11 @@ prereqs:
 background: [masked-language-modeling, fine-tuning]
 course_links:
   - title: "Encoders, decoders, and cross-attention"
-    url: "https://ml.ifkash.dev/lessons/065-encoders-and-cross-attention"
+    url: "https://ml.dotslasha.in/lessons/065-encoders-and-cross-attention"
   - title: "Scaled attention, many heads, and the causal mask"
-    url: "https://ml.ifkash.dev/lessons/059-scaled-attention-and-heads"
+    url: "https://ml.dotslasha.in/lessons/059-scaled-attention-and-heads"
   - title: "The transformer block: SwiGLU, residuals, and layer norm"
-    url: "https://ml.ifkash.dev/lessons/063-the-transformer-block"
+    url: "https://ml.dotslasha.in/lessons/063-the-transformer-block"
 self_check:
   - q: 'A sentence has 20 WordPiece tokens. About how many does BERT select for prediction, and of those, about how many are replaced by `[MASK]`, replaced by a random token, and left unchanged?'
     a: 'About 15 percent are selected, so 3 tokens. Of the selected tokens, 80 percent become `[MASK]`, 10 percent become a random token, and 10 percent stay the same (Section 3.1, Appendix A.1). In expectation that is 2.4, 0.3, and 0.3 tokens. The model predicts the original token at all 3 selected positions.'

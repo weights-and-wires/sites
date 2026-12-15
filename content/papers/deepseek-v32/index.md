@@ -22,7 +22,7 @@ prereqs:
 background: [kv-cache, softmax, kl-divergence, dot-products]
 course_links:
   - title: "KV economy: MLA, windows, sinks, and eviction"
-    url: "https://qwen.ifkash.dev/c/07a-kv-economy-attention-variants"
+    url: "https://qwen.dotslasha.in/c/07a-kv-economy-attention-variants"
 self_check:
   - q: 'A sequence has $L = 6$ tokens and DSA uses $k = 3$. Count the query-key pairs that dense causal attention scores and that DSA main attention scores. Does the indexer save any pairs?'
     a: 'Dense causal attention scores $6 \cdot 7 / 2 = 21$ pairs. Query $t$ (counting from 0) keeps $\min(t + 1, 3)$ keys, so DSA scores $1 + 2 + 3 + 3 + 3 + 3 = 15$ pairs. The indexer still scores all 21 pairs, because it ranks every earlier token (Section 2.3). Only the main attention shrinks.'

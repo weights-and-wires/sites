@@ -18,9 +18,9 @@ prereqs:
 background: [floating-point-formats, dynamic-range]
 course_links:
   - title: "Floating point on the GPU"
-    url: "https://gpu.ifkash.dev/c/09-floating-point-on-the-gpu"
+    url: "https://gpu.dotslasha.in/c/09-floating-point-on-the-gpu"
   - title: "Quantized kernels"
-    url: "https://gpu.ifkash.dev/c/18-quantized-kernels"
+    url: "https://gpu.dotslasha.in/c/18-quantized-kernels"
 self_check:
   - q: 'What are the largest normal values of E4M3 and E5M2, and why is the E4M3 maximum 448 instead of the 240 that IEEE 754 conventions would give?'
     a: 'E4M3 tops out at $1.75 \times 2^{8} = 448$ and E5M2 at $1.75 \times 2^{15} = 57{,}344$ (Table 1). IEEE conventions would reserve the top exponent field of E4M3 for infinities and NaNs, which caps the maximum at 240. The paper instead keeps only one NaN pattern, `S.1111.111`, and uses the other seven patterns of that exponent for 256, 288, 320, 352, 384, 416, and 448 (Section 3.1). The range grows from 17 to 18 binades.'

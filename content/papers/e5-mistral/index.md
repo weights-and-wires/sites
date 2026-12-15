@@ -22,9 +22,9 @@ prereqs:
 background: [contrastive-learning, infonce, fine-tuning, cross-entropy]
 course_links:
   - title: "Text embeddings and retrieval"
-    url: "https://ml.ifkash.dev/lessons/077-text-embeddings-and-retrieval"
+    url: "https://ml.dotslasha.in/lessons/077-text-embeddings-and-retrieval"
   - title: "Contrastive learning: InfoNCE, collapse, and CLIP"
-    url: "https://ml.ifkash.dev/lessons/051-contrastive-learning"
+    url: "https://ml.dotslasha.in/lessons/051-contrastive-learning"
 self_check:
   - q: 'With $\tau = 0.02$, a query has cosine 0.80 with its positive and 0.78 with its only negative. What is the InfoNCE loss, and what is the loss at $\tau = 1$ with the same cosines?'
     a: 'The scaled gap is $(0.80 - 0.78) / 0.02 = 1$, so the loss is $\ln(1 + e^{-1}) \approx 0.3133$. At $\tau = 1$ the gap is $0.02$ and the loss is $\ln(1 + e^{-0.02}) \approx 0.6832$, close to the $\ln 2 \approx 0.6931$ of a coin flip. A small $\tau$ turns a small cosine gap into a clear preference.'

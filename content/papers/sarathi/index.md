@@ -20,13 +20,13 @@ prereqs:
 background: [prefill-vs-decode, stall-free-scheduling]
 course_links:
   - title: "Continuous batching"
-    url: "https://qwen.ifkash.dev/c/16-continuous-batching"
+    url: "https://qwen.dotslasha.in/c/16-continuous-batching"
   - title: "Scheduling policy, routing, and the cluster"
-    url: "https://qwen.ifkash.dev/c/16b-scheduling-policy-and-routing"
+    url: "https://qwen.dotslasha.in/c/16b-scheduling-policy-and-routing"
   - title: "A model of step time and goodput"
-    url: "https://qwen.ifkash.dev/c/17a-performance-model"
+    url: "https://qwen.dotslasha.in/c/17a-performance-model"
   - title: "Benchmarks that mean something"
-    url: "https://qwen.ifkash.dev/c/17-benchmarks"
+    url: "https://qwen.dotslasha.in/c/17-benchmarks"
 self_check:
   - q: 'On a GPU with a ridge point of 153 FLOP/byte, a decode iteration for a 7B-parameter fp16 model runs 32 tokens through the weights. Is it compute-bound or memory-bound, and what happens to its time if you add 100 prefill tokens to the batch?'
     a: 'The intensity is about 32 FLOP/byte, far below 153, so the iteration is memory-bound and takes the time to read the weights. Adding 100 tokens gives 132 tokens, which is still below the ridge, so the time stays the same. That slack is the room that chunked prefill uses.'

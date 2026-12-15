@@ -18,9 +18,9 @@ prereqs:
 background: [expert-specialization]
 course_links:
   - title: "Mixtures of experts: routing, the router's gradient, and balance"
-    url: "https://ml.ifkash.dev/lessons/082-mixtures-of-experts"
+    url: "https://ml.dotslasha.in/lessons/082-mixtures-of-experts"
   - title: "Mixture-of-experts and sparse kernels"
-    url: "https://gpu.ifkash.dev/c/20-moe-and-sparse-kernels"
+    url: "https://gpu.dotslasha.in/c/20-moe-and-sparse-kernels"
 self_check:
   - q: 'A conventional MoE layer has $N = 16$ experts and routes each token to $K = 2$. DeepSeekMoE with $m = 4$ and no shared experts has the same total and active expert parameters. How many experts does it have, how many does a token use, and how many distinct expert sets can a token choose in each design?'
     a: 'It has $mN = 64$ experts of a quarter of the size, and a token uses $mK = 8$ of them. The conventional layer allows $\binom{16}{2} = 120$ sets, and the fine-grained layer allows $\binom{64}{8} = 4{,}426{,}165{,}368$ sets (Section 3.1). The budget is unchanged: 16 FFNs of expert parameters in total and 2 FFNs active per token.'

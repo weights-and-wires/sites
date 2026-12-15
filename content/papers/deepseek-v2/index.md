@@ -22,9 +22,9 @@ prereqs:
 background: [low-rank-projection, kv-cache]
 course_links:
   - title: "The KV cache"
-    url: "https://qwen.ifkash.dev/c/09-the-kv-cache"
+    url: "https://qwen.dotslasha.in/c/09-the-kv-cache"
   - title: "Grouped-query attention"
-    url: "https://qwen.ifkash.dev/c/07-grouped-query-attention"
+    url: "https://qwen.dotslasha.in/c/07-grouped-query-attention"
 self_check:
   - q: 'A model has $n_h = 4$ heads of width $d_h = 8$ and 1 layer. How many elements does multi-head attention cache per token? How many does an MLA layer cache with $d_c = 8$ and $d_h^R = 4$?'
     a: 'MHA caches $2 n_h d_h = 64$ elements, a key and a value for each head. MLA caches $d_c + d_h^R = 12$ elements: one latent plus one shared rotary key (Section 2.1.3). The factor of 2 disappears because keys and values come from the same latent.'

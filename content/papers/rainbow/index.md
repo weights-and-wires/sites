@@ -18,15 +18,15 @@ prereqs:
 background: [mdp, bellman-equation, q-learning, epsilon-greedy, maximization-bias, n-step-returns, prioritized-replay, distributional-rl, kl-divergence]
 course_links:
   - title: "Deep Q-networks"
-    url: "https://rl.ifkash.dev/lessons/026-deep-q-networks"
+    url: "https://rl.dotslasha.in/lessons/026-deep-q-networks"
   - title: "Double and dueling DQN"
-    url: "https://rl.ifkash.dev/lessons/027-double-and-dueling-dqn"
+    url: "https://rl.dotslasha.in/lessons/027-double-and-dueling-dqn"
   - title: "Prioritized experience replay"
-    url: "https://rl.ifkash.dev/lessons/028-prioritized-replay"
+    url: "https://rl.dotslasha.in/lessons/028-prioritized-replay"
   - title: "Distributional reinforcement learning"
-    url: "https://rl.ifkash.dev/lessons/029-distributional-rl"
+    url: "https://rl.dotslasha.in/lessons/029-distributional-rl"
   - title: "Learning from pixels (noisy layers and Rainbow)"
-    url: "https://rl.ifkash.dev/lessons/030-learning-from-pixels"
+    url: "https://rl.dotslasha.in/lessons/030-learning-from-pixels"
 self_check:
   - q: 'Ten actions all have true value 0, and each value estimate carries independent noise with mean 0. Why is $\max_a \hat q(a)$ above 0 on average, and what does Double DQN change?'
     a: 'The maximum selects whichever estimate has the largest positive noise, so its average is above the true maximum (about 1.54 for ten unit-variance estimates). Double Q-learning picks the action with one set of estimates and reads its value from another, so the noise that wins the selection is not in the value that is read. The paper writes this as $q_{\bar\theta}(S_{t+1}, \arg\max_{a''} q_\theta(S_{t+1}, a''))$ (Section 3).'

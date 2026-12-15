@@ -24,8 +24,8 @@ import (
 // in content/hub/courses.yaml; TestCSPCoversProgressCourses checks it.
 const CSP = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; " +
 	"style-src 'self' 'unsafe-inline'; img-src 'self' data:; " +
-	"connect-src 'self' https://ml.ifkash.dev https://rl.ifkash.dev https://speech.ifkash.dev " +
-	"https://gpu.ifkash.dev https://qwen.ifkash.dev; " +
+	"connect-src 'self' https://ml.dotslasha.in https://rl.dotslasha.in https://speech.dotslasha.in " +
+	"https://gpu.dotslasha.in https://qwen.dotslasha.in; " +
 	"font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'"
 
 // hashed matches fingerprinted asset names such as site.3f2a9c1b.css.

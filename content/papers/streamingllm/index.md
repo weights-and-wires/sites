@@ -22,9 +22,9 @@ prereqs:
 background: [kv-cache, softmax, positional-information, softmax-numerics]
 course_links:
   - title: "KV economy: MLA, windows, sinks, and eviction"
-    url: "https://qwen.ifkash.dev/c/07a-kv-economy-attention-variants"
+    url: "https://qwen.dotslasha.in/c/07a-kv-economy-attention-variants"
   - title: "The KV cache"
-    url: "https://qwen.ifkash.dev/c/09-the-kv-cache"
+    url: "https://qwen.dotslasha.in/c/09-the-kv-cache"
 self_check:
   - q: 'A cache keeps 4 sink tokens and the 3 most recent tokens. The model has generated tokens 0 to 8 and is about to decode token 9. Which tokens are cached, which positions does the model use, and which tokens are gone?'
     a: 'The cache holds tokens 0, 1, 2, 3, 6, 7, and 8. Tokens 4 and 5 are evicted. Including token 9, the rotary positions are 0 to 7, not the original 0, 1, 2, 3, 6, 7, 8, 9 (Section 3.2, Figure 4).'

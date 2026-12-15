@@ -16,9 +16,9 @@ prereqs: []
 background: [arithmetic-intensity, memory-bandwidth, flops]
 course_links:
   - title: "The roofline and latency hiding"
-    url: "https://gpu.ifkash.dev/c/04-roofline-and-latency"
+    url: "https://gpu.dotslasha.in/c/04-roofline-and-latency"
   - title: "The roofline"
-    url: "https://qwen.ifkash.dev/c/10-roofline"
+    url: "https://qwen.dotslasha.in/c/10-roofline"
 self_check:
   - q: 'A machine has a peak of 100 GFLOP/s and 10 GB/s of memory bandwidth. What is the attainable performance of a kernel with an intensity of 4 FLOPs per byte, and is it memory-bound or compute-bound?'
     a: 'The bandwidth roof is $10 \times 4 = 40$ GFLOP/s, which is below the 100 GFLOP/s peak, so the attainable performance is 40 GFLOP/s and the kernel is memory-bound. The ridge point is $100 / 10 = 10$ FLOPs per byte, and the kernel sits to its left.'

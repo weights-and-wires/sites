@@ -20,13 +20,13 @@ prereqs:
 background: [infilling, mel-spectrograms]
 course_links:
   - title: "Flow matching for speech"
-    url: "https://speech.ifkash.dev/lessons/068-flow-matching-for-speech"
+    url: "https://speech.dotslasha.in/lessons/068-flow-matching-for-speech"
   - title: "Flow matching"
-    url: "https://speech.ifkash.dev/lessons/066-flow-matching"
+    url: "https://speech.dotslasha.in/lessons/066-flow-matching"
   - title: "Straighter paths and better solvers"
-    url: "https://speech.ifkash.dev/lessons/067-straighter-paths-and-better-solvers"
+    url: "https://speech.dotslasha.in/lessons/067-straighter-paths-and-better-solvers"
   - title: "Classifier-free guidance"
-    url: "https://speech.ifkash.dev/lessons/064-classifier-free-guidance"
+    url: "https://speech.dotslasha.in/lessons/064-classifier-free-guidance"
 self_check:
   - q: 'F5-TTS uses the optimal-transport path with $\sigma_1 = 0$. A frame has $x_0 = -1$ (noise) and $x_1 = 3$ (data). What are $x_t$ at $t = 0.5$ and the regression target?'
     a: 'The point is $x_t = (1 - 0.5)(-1) + 0.5 \cdot 3 = 1$, and the target is $x_1 - x_0 = 4$ at every $t$ (Section 2.1, Equation 3). The velocity is constant along a straight line from noise to data.'

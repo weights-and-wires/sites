@@ -1,4 +1,4 @@
-// Command build renders papers.ifkash.dev and courses.ifkash.dev into static
+// Command build renders papers.dotslasha.in and courses.dotslasha.in into static
 // files, one directory per site:
 //
 //	go run ./cmd/build            # writes internal/assets/public/{papers,courses}
@@ -46,8 +46,8 @@ type Site struct {
 }
 
 var sites = []Site{
-	{ID: "papers", Name: "Papers", Wordmark: "papers", Subtitle: "reading paths", Host: "papers.ifkash.dev"},
-	{ID: "courses", Name: "Courses", Wordmark: "courses", Subtitle: "learn ai systems", Host: "courses.ifkash.dev"},
+	{ID: "papers", Name: "Papers", Wordmark: "papers", Subtitle: "reading paths", Host: "papers.dotslasha.in"},
+	{ID: "courses", Name: "Courses", Wordmark: "courses", Subtitle: "learn ai systems", Host: "courses.dotslasha.in"},
 }
 
 // Assets are the fingerprinted file names every page links to.
@@ -252,7 +252,7 @@ func (b *builder) run() error {
 			}
 		case "courses":
 			home := base
-			home.Title = "Courses · ifkash.dev"
+			home.Title = "Courses · dotslasha.in"
 			home.Description = hub.Lede
 			home.Hub = hubView
 			if err := b.page(site.ID, "index.html", "hub.html", home); err != nil {

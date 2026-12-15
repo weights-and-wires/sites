@@ -16,9 +16,9 @@ prereqs: []
 background: [mdp, value-function, policy-gradient-theorem, softmax, least-squares]
 course_links:
   - title: "The policy gradient"
-    url: "https://rl.ifkash.dev/lessons/031-the-policy-gradient"
+    url: "https://rl.dotslasha.in/lessons/031-the-policy-gradient"
   - title: "Where the gradient comes from"
-    url: "https://rl.ifkash.dev/lessons/032-where-the-gradient-comes-from"
+    url: "https://rl.dotslasha.in/lessons/032-where-the-gradient-comes-from"
 self_check:
   - q: 'Theorem 1 has no term for how the policy changes the distribution of visited states. Why is that term not needed, and what would you have to know to compute it directly?'
     a: 'The state weights $d^\pi(s)$ do depend on $\theta$, but the appendix proof never differentiates them. It unrolls the recursion for $\partial V^\pi/\partial\theta$ through the dynamics, which builds the weights up from the gradient of the policy at each visited state. What remains is $\sum_s d^\pi(s)\sum_a \partial\pi(s,a)/\partial\theta\; Q^\pi(s,a)$. Computing $\partial d^\pi/\partial\theta$ directly would need the transition probabilities, which an agent learning from experience does not have.'

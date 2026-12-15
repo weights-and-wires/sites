@@ -1,4 +1,4 @@
-// Command serve serves papers.ifkash.dev and courses.ifkash.dev from the
+// Command serve serves papers.dotslasha.in and courses.dotslasha.in from the
 // sites embedded at build time. It routes by the Host header.
 package main
 
@@ -29,8 +29,8 @@ func main() {
 		root = os.DirFS(*dir)
 	}
 	hosts := map[string]string{
-		"papers.ifkash.dev":  "papers",
-		"courses.ifkash.dev": "courses",
+		"papers.dotslasha.in":  "papers",
+		"courses.dotslasha.in": "courses",
 	}
 	// Local previews: papers.localhost and courses.localhost resolve to
 	// 127.0.0.1 in browsers.

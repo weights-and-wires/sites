@@ -20,9 +20,9 @@ prereqs:
 background: [top-2-routing, active-vs-total-parameters]
 course_links:
   - title: "Mixtures of experts: routing, the router's gradient, and balance"
-    url: "https://ml.ifkash.dev/lessons/082-mixtures-of-experts"
+    url: "https://ml.dotslasha.in/lessons/082-mixtures-of-experts"
   - title: "Mixture-of-experts and sparse kernels"
-    url: "https://gpu.ifkash.dev/c/20-moe-and-sparse-kernels"
+    url: "https://gpu.dotslasha.in/c/20-moe-and-sparse-kernels"
 self_check:
   - q: 'A router gives one token the logits $[2.0, 0.5, 1.5, 0.0]$. Which two experts does Mixtral select, what are their gate weights, and how do those compare with the full softmax values of the same two experts?'
     a: 'Experts 0 and 2 are selected, with logits 2.0 and 1.5. The softmax over just those two logits gives $[0.6225, 0.3775]$, which sums to 1. The full softmax over all four logits gives these experts about $0.509$ and $0.309$, which sum to less than 1, because the unselected experts keep part of the mass.'

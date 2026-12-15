@@ -259,7 +259,7 @@ func exerciseZip(p content.Paper, x content.Exercise) ([]byte, error) {
 	}
 	readme := fmt.Sprintf(`%s: exercise %d, %s
 
-From https://papers.ifkash.dev/%s/#exercise-%d
+From https://papers.dotslasha.in/%s/#exercise-%d
 
 Edit submission.py until every test passes. This exercise needs %s.
 

@@ -18,9 +18,9 @@ prereqs:
 background: [feature-level-drafting, tree-attention]
 course_links:
   - title: "Speculative decoding"
-    url: "https://qwen.ifkash.dev/c/20-speculative-decoding"
+    url: "https://qwen.dotslasha.in/c/20-speculative-decoding"
   - title: "Tree speculation and speculation under load"
-    url: "https://qwen.ifkash.dev/c/20a-tree-speculation"
+    url: "https://qwen.dotslasha.in/c/20a-tree-speculation"
 self_check:
   - q: 'A draft model sees the feature $f_i$ at the word "I" and has to predict $f_{i+1}$. Why is that hard when the model only sees $f_i$, and what input does EAGLE add?'
     a: 'The target samples the next token from a distribution, and "am" and "always" lead to different next features. One $f_i$ therefore maps to several possible $f_{i+1}$ values, and a regression head can only learn their average. EAGLE adds the token sequence advanced by one step, so the head sees which token was sampled. Then $f_{i+1}$ is a function of its inputs again.'
@@ -183,4 +183,4 @@ All numbers in this section are from the paper's tables, with batch size 1 unles
 - [The official EAGLE code](https://github.com/SafeAILab/EAGLE) from the authors' group.
 - [Li et al., "EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees" (arXiv 2406.16858)](https://arxiv.org/abs/2406.16858) and [Li et al., "EAGLE-3" (arXiv 2503.01840)](https://arxiv.org/abs/2503.01840), the follow-ups that make the tree dynamic and drop the feature objective.
 - [Miao et al., "SpecInfer" (arXiv 2305.09781)](https://arxiv.org/abs/2305.09781), the source of the tree verification that EAGLE follows.
-- [Tree speculation and speculation under load](https://qwen.ifkash.dev/c/20a-tree-speculation) in the course, which covers tree masks, multi-candidate verification, and EAGLE's variants with runnable labs.
+- [Tree speculation and speculation under load](https://qwen.dotslasha.in/c/20a-tree-speculation) in the course, which covers tree masks, multi-candidate verification, and EAGLE's variants with runnable labs.

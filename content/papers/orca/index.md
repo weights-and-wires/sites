@@ -18,7 +18,7 @@ prereqs:
 background: [batching, autoregressive-decoding, scheduling]
 course_links:
   - title: "Continuous batching"
-    url: "https://qwen.ifkash.dev/c/16-continuous-batching"
+    url: "https://qwen.dotslasha.in/c/16-continuous-batching"
 self_check:
   - q: 'A decoder generates 3 tokens for request A and 100 tokens for request B, and both start in the same batch. How many model iterations does the batch run, and why?'
     a: 'It runs 100 iterations, because each iteration produces one token per request and the batch lasts as long as its longest request. After iteration 3, request A produces nothing useful.'

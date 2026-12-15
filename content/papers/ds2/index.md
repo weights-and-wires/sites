@@ -18,17 +18,17 @@ prereqs:
 background: [spectrograms, batch-norm-for-rnns]
 course_links:
   - title: "The short-time Fourier transform"
-    url: "https://speech.ifkash.dev/lessons/007-the-short-time-fourier-transform"
+    url: "https://speech.dotslasha.in/lessons/007-the-short-time-fourier-transform"
   - title: "Neural acoustic models"
-    url: "https://speech.ifkash.dev/lessons/028-neural-acoustic-models"
+    url: "https://speech.dotslasha.in/lessons/028-neural-acoustic-models"
   - title: "CTC: many paths, one label"
-    url: "https://speech.ifkash.dev/lessons/029-ctc-many-paths-one-label"
+    url: "https://speech.dotslasha.in/lessons/029-ctc-many-paths-one-label"
   - title: "Language model fusion and hotwords"
-    url: "https://speech.ifkash.dev/lessons/032-language-model-fusion"
+    url: "https://speech.dotslasha.in/lessons/032-language-model-fusion"
   - title: "Streaming encoders"
-    url: "https://speech.ifkash.dev/lessons/036-streaming-encoders"
+    url: "https://speech.dotslasha.in/lessons/036-streaming-encoders"
   - title: "An ASR training recipe"
-    url: "https://speech.ifkash.dev/lessons/048-asr-recipe"
+    url: "https://speech.dotslasha.in/lessons/048-asr-recipe"
 self_check:
   - q: 'CTC needs a blank between two equal neighbors, such as the two $l$ in "hello". How many output frames does "hello" need as five single-letter tokens, and how many as the bigrams `he`, `ll`, `o`?'
     a: 'The letters $h, e, l, l, o$ need $5 + 1 = 6$ frames, because the pair $l, l$ needs a blank between its members. The bigrams have no equal neighbors, so $3$ frames are enough. Fewer tokens is what lets DS2 stride further (Section 3.6).'
@@ -122,7 +122,7 @@ The inner product has $T$ factors that are each below 1, so the loss tends to gr
 
 Table 2 shows the effect on the 9-layer, 7-recurrent-layer model. Without BatchNorm, sorting lowers the dev WER from 11.96 to 10.83, which is $9.4\%$ relative. With BatchNorm, it lowers it from 9.78 to 9.52, which is $2.7\%$. The paper says the two techniques substitute for each other in part, and that both still help together.
 
-**Tiny example, computed by `scripts/sortagrad_example.py`.** Twelve utterances have lengths $[7, 3, 9, 1, 5, 8, 2, 6, 4, 10, 12, 11]$. Sort them and cut minibatches of three, which gives the length groups $[1, 2, 3]$, $[4, 5, 6]$, $[7, 8, 9]$, and $[10, 11, 12]$. Epoch 0 visits the groups in order of their longest utterance, 3, 6, 9, 12. In epoch 1 the same four groups come in a random order, for example 12, 6, 9, 3. The minibatches stay fixed, and only their order changes. The paper does not spell out how it forms the minibatches, so this page assumes buckets of similar length, as in the [ASR recipe lesson](https://speech.ifkash.dev/lessons/048-asr-recipe).
+**Tiny example, computed by `scripts/sortagrad_example.py`.** Twelve utterances have lengths $[7, 3, 9, 1, 5, 8, 2, 6, 4, 10, 12, 11]$. Sort them and cut minibatches of three, which gives the length groups $[1, 2, 3]$, $[4, 5, 6]$, $[7, 8, 9]$, and $[10, 11, 12]$. Epoch 0 visits the groups in order of their longest utterance, 3, 6, 9, 12. In epoch 1 the same four groups come in a random order, for example 12, 6, 9, 3. The minibatches stay fixed, and only their order changes. The paper does not spell out how it forms the minibatches, so this page assumes buckets of similar length, as in the [ASR recipe lesson](https://speech.dotslasha.in/lessons/048-asr-recipe).
 
 This page has no exercise for SortaGrad because the script is short enough to read.
 
@@ -199,5 +199,5 @@ The weight $\alpha$ sets how much the language model counts, and $\beta$ rewards
 - [Deep Speech: Scaling up end-to-end speech recognition](https://arxiv.org/abs/1412.5567), by Hannun et al., is DS1, the system that DS2 extends.
 - [Batch Normalized Recurrent Neural Networks](https://arxiv.org/abs/1510.01378), by Laurent et al., is the sequence-wise normalization that the paper cites as its starting point.
 - [Sequence Modeling with CTC](https://distill.pub/2017/ctc/), by Awni Hannun, explains the loss that DS2 trains with, with figures.
-- The [streaming encoders lesson](https://speech.ifkash.dev/lessons/036-streaming-encoders) covers the idea behind Section 3.7, bounded future context, in modern encoders.
+- The [streaming encoders lesson](https://speech.dotslasha.in/lessons/036-streaming-encoders) covers the idea behind Section 3.7, bounded future context, in modern encoders.
 - [`warp-ctc`](https://github.com/baidu-research/warp-ctc) is a fast CTC library that the same group released. The paper does not release its training code.

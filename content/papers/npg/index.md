@@ -18,9 +18,9 @@ prereqs:
 background: [policy-gradient-theorem, fisher-information, kl-divergence, softmax, least-squares]
 course_links:
   - title: "Natural gradients and trust regions"
-    url: "https://rl.ifkash.dev/lessons/035-trust-regions-and-trpo"
+    url: "https://rl.dotslasha.in/lessons/035-trust-regions-and-trpo"
   - title: "Why policy optimization works"
-    url: "https://rl.ifkash.dev/lessons/039-why-policy-optimization-works"
+    url: "https://rl.dotslasha.in/lessons/039-why-policy-optimization-works"
 self_check:
   - q: 'A one-parameter policy $\pi(1) = \sigma(\theta)$ has $Q = [0, 1]$. You rescale the parameter to $\theta = 10u$ and take a plain gradient step of size $\alpha = 0.1$ in $u$. How does the change in $\theta$ compare with the same step in $\theta$ itself, and what does the natural gradient step do?'
     a: 'At $\theta = 0$ the gradient is 0.25. The plain step changes $\theta$ by 0.025 in the original units and by 2.5 in the rescaled units, because $\Delta\theta = c^2 \alpha\,\nabla_\theta\eta$. That moves $\pi(1)$ from 0.5 to 0.9241, with a KL of 0.636. The natural gradient is 1 in both units, so both steps change $\theta$ by 0.1 and give $\pi(1) = 0.5250$ (`scripts/invariance.py`).'

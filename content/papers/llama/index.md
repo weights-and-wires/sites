@@ -24,9 +24,9 @@ prereqs:
 background: [rmsnorm, swiglu]
 course_links:
   - title: "The transformer block: SwiGLU, residuals, and layer norm"
-    url: "https://ml.ifkash.dev/lessons/063-the-transformer-block"
+    url: "https://ml.dotslasha.in/lessons/063-the-transformer-block"
   - title: "RMSNorm and the residual stream"
-    url: "https://qwen.ifkash.dev/c/04-rmsnorm-and-residuals"
+    url: "https://qwen.dotslasha.in/c/04-rmsnorm-and-residuals"
 self_check:
   - q: 'Normalize $x = [1, 2, 3, 4]$ with RMSNorm (gain 1, no $\epsilon$). What is the result, and how does it differ from LayerNorm on the same vector?'
     a: 'The mean square is $30/4 = 7.5$, so the RMS is $2.7386$ and the result is $[0.3651, 0.7303, 1.0954, 1.4606]$. LayerNorm first subtracts the mean 2.5 and divides by the standard deviation 1.1180, which gives $[-1.3416, -0.4472, 0.4472, 1.3416]$. RMSNorm keeps the mean and divides by the root mean square.'

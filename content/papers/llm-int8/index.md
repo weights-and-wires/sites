@@ -20,9 +20,9 @@ prereqs:
 background: [quantization, outliers]
 course_links:
   - title: "Quantization on Ampere"
-    url: "https://qwen.ifkash.dev/c/18-quantization"
+    url: "https://qwen.dotslasha.in/c/18-quantization"
   - title: "Quantized kernels"
-    url: "https://gpu.ifkash.dev/c/18-quantized-kernels"
+    url: "https://gpu.dotslasha.in/c/18-quantized-kernels"
 self_check:
   - q: 'Quantize the vector $[0.30, -0.70, 0.45, 0.10, -0.20, 0.60]$ with absmax quantization to int8, then add one value of 60.0 and quantize again. What happens to the value 0.10 in each case?'
     a: 'Without the outlier, $s_x = 127 / 0.70 \approx 181.4$ and 0.10 maps to the code 18. With the outlier, $s_x = 127 / 60 \approx 2.117$ and 0.10 maps to the code $\lfloor 0.2117 \rceil = 0$, so it is gone. One int8 step grows from 0.0055 to 0.4724, and any value below 0.2362 rounds to 0.'

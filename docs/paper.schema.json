@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://papers.ifkash.dev/schema/paper.json",
+  "$id": "https://papers.dotslasha.in/schema/paper.json",
   "title": "Paper page front matter",
   "type": "object",
   "required": ["id", "title", "authors", "year", "track", "tier", "status", "summary"],

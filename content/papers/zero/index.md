@@ -22,7 +22,7 @@ prereqs:
 background: [data-parallelism, optimizer-state-memory]
 course_links:
   - title: "Data parallel and ZeRO-1"
-    url: "https://gpu.ifkash.dev/c/25-ddp-and-zero"
+    url: "https://gpu.dotslasha.in/c/25-ddp-and-zero"
 self_check:
   - q: 'A 1.5B-parameter GPT-2 has 3 GB of fp16 weights. How much memory do the model states need when you train it with mixed-precision Adam, and why is it so much more than 3 GB?'
     a: 'The model states need $2\Psi + 2\Psi + K\Psi = 16\Psi$ bytes with $K = 12$, which is 24 GB for $\Psi = 1.5 \times 10^9$. The fp16 weights are only $2\Psi$. The fp16 gradients add another $2\Psi$, and the optimizer adds an fp32 copy of the weights, a momentum, and a variance at 4 bytes each (Section 3.1).'

@@ -18,8 +18,8 @@ prereqs:
   - {id: ldm, reason: "The post's whole motivation is to remove the VAE that latent diffusion puts in front of the transformer."}
 background: [patchify, adaln-conditioning, exponential-moving-averages, gaussian-noise, downsampling-and-upsampling]
 course_links:
-  - {title: "Diffusion from scratch", url: "https://speech.ifkash.dev/lessons/062-diffusion-from-scratch"}
-  - {title: "Flow matching", url: "https://speech.ifkash.dev/lessons/066-flow-matching"}
+  - {title: "Diffusion from scratch", url: "https://speech.dotslasha.in/lessons/062-diffusion-from-scratch"}
+  - {title: "Flow matching", url: "https://speech.dotslasha.in/lessons/066-flow-matching"}
 ---
 
 This page covers two posts from Linum. The main source is [Training a Text-to-Image Model for $21K](https://www.linum.ai/field-notes/pjit-21k), which reports a large training run. It leans on an earlier post, [Pyramid-JiT: Low-Res Drafts, High-Res Images](https://www.linum.ai/field-notes/pyramid-jit), where the method (called P-JiT) is described and ablated. Each claim names its source, and anything that is our own inference or our own toy number is marked.

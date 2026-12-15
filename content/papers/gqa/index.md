@@ -18,9 +18,9 @@ prereqs:
 background: [kv-cache, memory-bandwidth]
 course_links:
   - title: "Grouped-query attention"
-    url: "https://qwen.ifkash.dev/c/07-grouped-query-attention"
+    url: "https://qwen.dotslasha.in/c/07-grouped-query-attention"
   - title: "The KV cache"
-    url: "https://qwen.ifkash.dev/c/09-the-kv-cache"
+    url: "https://qwen.dotslasha.in/c/09-the-kv-cache"
 self_check:
   - q: 'A layer has $H = 32$ query heads of width $d_k = 128$. How many key and value numbers does it store per token under MHA, GQA-8, and MQA?'
     a: 'MHA stores $2 \cdot 32 \cdot 128 = 8192$ numbers per layer, GQA-8 stores $2 \cdot 8 \cdot 128 = 2048$, and MQA stores $2 \cdot 1 \cdot 128 = 256$. The factor 2 counts one key and one value per cached head, and the cache shrinks by $H/G$.'

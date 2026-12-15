@@ -16,8 +16,8 @@ prereqs:
   - {id: r1, reason: "The post treats collective inference-time scaling as an extension of the longer-reasoning pattern that R1 showed."}
 background: [policy-gradient-theorem, group-relative-baselines]
 course_links:
-  - {title: "The policy gradient", url: "https://rl.ifkash.dev/lessons/031-the-policy-gradient"}
-  - {title: "Group-relative policy optimization", url: "https://rl.ifkash.dev/lessons/072-group-relative-policy-optimization"}
+  - {title: "The policy gradient", url: "https://rl.dotslasha.in/lessons/031-the-policy-gradient"}
+  - {title: "Group-relative policy optimization", url: "https://rl.dotslasha.in/lessons/072-group-relative-policy-optimization"}
 ---
 
 ## The problem

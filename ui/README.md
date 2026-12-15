@@ -1,7 +1,7 @@
 # Course design system
 
 This directory is the single source of truth for the look of every ifkash.dev
-course site: papers.ifkash.dev, courses.ifkash.dev, and the five course apps
+course site: papers.dotslasha.in, courses.dotslasha.in, and the five course apps
 (ml, rl, speech, learn-gpu, and learn-inference). Since the 2026-12 redesign
 it is a structure-and-defaults kit: components, type rules and the NASA Manual
 default palette (white sheet, NASA blue, worm-red accent). Every course's own

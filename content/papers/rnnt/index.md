@@ -18,9 +18,9 @@ prereqs:
 background: [joint-networks, lattice]
 course_links:
   - title: "Transducers"
-    url: "https://speech.ifkash.dev/lessons/034-transducers"
+    url: "https://speech.dotslasha.in/lessons/034-transducers"
   - title: "Streaming encoders"
-    url: "https://speech.ifkash.dev/lessons/036-streaming-encoders"
+    url: "https://speech.dotslasha.in/lessons/036-streaming-encoders"
 self_check:
   - q: 'CTC needs at least as many frames as labels. Take the target $(a, b)$ with $T = 3$ frames, and then a three-label target with $T = 1$ frame. How many alignments does each of CTC and the transducer allow in each case?'
     a: 'For $(a, b)$ with $T = 3$, CTC has 5 paths and the transducer has $\binom{T+U-1}{U} = \binom{4}{2} = 6$ alignments. For three labels in one frame, CTC has 0 paths, because it can emit at most one label per frame, and the transducer has exactly 1 alignment: it emits all three labels at frame 1 and then the final null. This is the first point of Section 1: CTC can only handle outputs that are not longer than the input.'
@@ -43,7 +43,7 @@ Here is a case that shows the limit. Two frames carry identical acoustic evidenc
 
 The paper's answer is an RNN transducer. It keeps CTC's null output and its sum over alignments, and it adds two things: a prediction network that sees the previous labels, and the freedom to emit several labels at one frame. The paper then tests it on TIMIT phoneme recognition (Section 3). Its transducer reaches a 23.2% phoneme error rate, against 25.5% for a CTC network. The standalone prediction network misclassifies 72.9% of the next phonemes (Section 3.3, Table 1). The paper notes that 23.2% is among the lowest TIMIT results on record, against a benchmark of 20.5%, and that it is the best the authors know of for a recurrent network. It also calls the gain over CTC slight, and suggests a reason: the TIMIT transcriptions give the prediction network only about 150,000 labels to learn from.
 
-The paper is a short workshop paper with no section on streaming. Its transcription network is bidirectional, so the system as published reads the whole input before it produces output. The reputation of the transducer for streaming comes from later work that swaps in a causal encoder (see [streaming encoders](https://speech.ifkash.dev/lessons/036-streaming-encoders)).
+The paper is a short workshop paper with no section on streaming. Its transcription network is bidirectional, so the system as published reads the whole input before it produces output. The reputation of the transducer for streaming comes from later work that swaps in a causal encoder (see [streaming encoders](https://speech.dotslasha.in/lessons/036-streaming-encoders)).
 
 ## Key ideas
 
@@ -71,7 +71,7 @@ $$
 y(t, u) \equiv \Pr(y_{u+1} \mid t, u), \qquad \varnothing(t, u) \equiv \Pr(\varnothing \mid t, u)
 $$
 
-The joint is a sum followed by a softmax. It has no hidden layer. Later systems put a small feed-forward network on the combined vector; see the [joint network](https://speech.ifkash.dev/lessons/034-transducers) in the course lesson.
+The joint is a sum followed by a softmax. It has no hidden layer. Later systems put a small feed-forward network on the combined vector; see the [joint network](https://speech.dotslasha.in/lessons/034-transducers) in the course lesson.
 
 **Tiny example, computed by `scripts/lattice_example.py`.** Take $K = 2$ labels ($a$ and $b$), $T = 3$ frames, and the target $y = (a, b)$, so $U = 2$. To keep the arithmetic exact, store $\exp(f_t)$ and $\exp(g_u)$ as small integers. The columns are null, $a$, $b$.
 

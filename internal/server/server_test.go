@@ -21,8 +21,8 @@ func testHandler() *Handler {
 		"courses/index.html.br":           {Data: []byte("brotli")},
 	}
 	return New(root, map[string]string{
-		"papers.ifkash.dev":  "papers",
-		"courses.ifkash.dev": "courses",
+		"papers.dotslasha.in":  "papers",
+		"courses.dotslasha.in": "courses",
 	})
 }
 
@@ -39,19 +39,19 @@ func get(t *testing.T, host, path string, header map[string]string) *httptest.Re
 }
 
 func TestRoutesByHost(t *testing.T) {
-	if body := get(t, "papers.ifkash.dev", "/", nil).Body.String(); body != "<h1>papers</h1>" {
+	if body := get(t, "papers.dotslasha.in", "/", nil).Body.String(); body != "<h1>papers</h1>" {
 		t.Errorf("papers / = %q", body)
 	}
-	if body := get(t, "courses.ifkash.dev:8080", "/", nil).Body.String(); body != "<h1>hub</h1>" {
+	if body := get(t, "courses.dotslasha.in:8080", "/", nil).Body.String(); body != "<h1>hub</h1>" {
 		t.Errorf("courses / = %q", body)
 	}
-	if body := get(t, "papers.ifkash.dev", "/transformer/", nil).Body.String(); body != "<h1>transformer</h1>" {
+	if body := get(t, "papers.dotslasha.in", "/transformer/", nil).Body.String(); body != "<h1>transformer</h1>" {
 		t.Errorf("papers /transformer/ = %q", body)
 	}
 }
 
 func TestDirectoryWithoutSlashRedirects(t *testing.T) {
-	rec := get(t, "papers.ifkash.dev", "/transformer", nil)
+	rec := get(t, "papers.dotslasha.in", "/transformer", nil)
 	if rec.Code != http.StatusMovedPermanently || rec.Header().Get("Location") != "/transformer/" {
 		t.Errorf("got %d to %q", rec.Code, rec.Header().Get("Location"))
 	}
@@ -71,14 +71,14 @@ func TestUnknownHostIs404(t *testing.T) {
 }
 
 func TestMissingPageServesSite404(t *testing.T) {
-	rec := get(t, "papers.ifkash.dev", "/nope/", nil)
+	rec := get(t, "papers.dotslasha.in", "/nope/", nil)
 	if rec.Code != http.StatusNotFound || !strings.Contains(rec.Body.String(), "missing") {
 		t.Errorf("missing page = %d %q", rec.Code, rec.Body.String())
 	}
 }
 
 func TestSecurityHeaders(t *testing.T) {
-	h := get(t, "papers.ifkash.dev", "/", nil).Header()
+	h := get(t, "papers.dotslasha.in", "/", nil).Header()
 	want := map[string]string{
 		"Content-Security-Policy": CSP,
 		"X-Content-Type-Options":  "nosniff",
@@ -96,35 +96,35 @@ func TestSecurityHeaders(t *testing.T) {
 }
 
 func TestPrecompressed(t *testing.T) {
-	rec := get(t, "courses.ifkash.dev", "/", map[string]string{"Accept-Encoding": "gzip, br"})
+	rec := get(t, "courses.dotslasha.in", "/", map[string]string{"Accept-Encoding": "gzip, br"})
 	if rec.Header().Get("Content-Encoding") != "br" || rec.Body.String() != "brotli" {
 		t.Errorf("br: encoding %q body %q", rec.Header().Get("Content-Encoding"), rec.Body.String())
 	}
-	rec = get(t, "courses.ifkash.dev", "/", map[string]string{"Accept-Encoding": "gzip"})
+	rec = get(t, "courses.dotslasha.in", "/", map[string]string{"Accept-Encoding": "gzip"})
 	if rec.Header().Get("Content-Encoding") != "gzip" || rec.Body.String() != "gzipped" {
 		t.Errorf("gzip: encoding %q body %q", rec.Header().Get("Content-Encoding"), rec.Body.String())
 	}
 	if ct := rec.Header().Get("Content-Type"); !strings.HasPrefix(ct, "text/html") {
 		t.Errorf("Content-Type = %q, want text/html", ct)
 	}
-	rec = get(t, "courses.ifkash.dev", "/", nil)
+	rec = get(t, "courses.dotslasha.in", "/", nil)
 	if rec.Header().Get("Content-Encoding") != "" || rec.Body.String() != "<h1>hub</h1>" {
 		t.Errorf("identity: encoding %q body %q", rec.Header().Get("Content-Encoding"), rec.Body.String())
 	}
 }
 
 func TestCacheControl(t *testing.T) {
-	if cc := get(t, "papers.ifkash.dev", "/assets/site.0123abcd.css", nil).Header().Get("Cache-Control"); !strings.Contains(cc, "immutable") {
+	if cc := get(t, "papers.dotslasha.in", "/assets/site.0123abcd.css", nil).Header().Get("Cache-Control"); !strings.Contains(cc, "immutable") {
 		t.Errorf("hashed asset Cache-Control = %q", cc)
 	}
-	if cc := get(t, "papers.ifkash.dev", "/", nil).Header().Get("Cache-Control"); cc != "no-cache" {
+	if cc := get(t, "papers.dotslasha.in", "/", nil).Header().Get("Cache-Control"); cc != "no-cache" {
 		t.Errorf("page Cache-Control = %q", cc)
 	}
 }
 
 func TestRejectsPost(t *testing.T) {
 	req := httptest.NewRequest(http.MethodPost, "/", nil)
-	req.Host = "papers.ifkash.dev"
+	req.Host = "papers.dotslasha.in"
 	rec := httptest.NewRecorder()
 	testHandler().ServeHTTP(rec, req)
 	if rec.Code != http.StatusMethodNotAllowed {
@@ -161,7 +161,7 @@ func TestCSPCoversProgressCourses(t *testing.T) {
 			t.Errorf("connect-src lists %s, which is not a progress course", g)
 		}
 	}
-	h := get(t, "courses.ifkash.dev", "/", nil).Header().Get("Content-Security-Policy")
+	h := get(t, "courses.dotslasha.in", "/", nil).Header().Get("Content-Security-Policy")
 	for o := range want {
 		if !strings.Contains(h, o) {
 			t.Errorf("served CSP lacks %s", o)

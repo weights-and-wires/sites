@@ -1,10 +1,10 @@
-# Hub catalogue for courses.ifkash.dev.
+# Hub catalogue for courses.dotslasha.in.
 #
 # Each course has a suggested order and a roadmap stage. `lessons` is the
 # fallback count. When `repo` and `glob` are set, the build counts matching
 # files in that repo's content tree through the GitHub API (with
 # COURSES_READ_TOKEN for private repos) and falls back to `lessons` when the
-# API can't be reached. `paths` lists papers.ifkash.dev reading-path IDs; the
+# API can't be reached. `paths` lists papers.dotslasha.in reading-path IDs; the
 # hub shows only the paths that exist in content/paths/. `progress: true` marks
 # a course whose app serves GET /api/progress/summary; the hub then fetches the
 # reader's progress from the browser. The server's CSP (connect-src in
@@ -30,7 +30,7 @@ courses:
   - id: os
     mark: OS
     name: Operating systems
-    url: https://os.ifkash.dev/
+    url: https://os.dotslasha.in/
     blurb: "Processes, scheduling, virtual memory, concurrency, storage, file systems, and isolation, with simulators and real Linux system calls."
     lessons: 26
     unit: lessons
@@ -42,7 +42,7 @@ courses:
   - id: cpu
     mark: CPU
     name: CPUs, assembly, and LLVM
-    url: https://cpu.ifkash.dev/
+    url: https://cpu.dotslasha.in/
     blurb: "Read and write x86-64 assembly, explain why some code is fast, follow C down to machine code, and generate LLVM IR."
     lessons: 25
     unit: lessons
@@ -54,7 +54,7 @@ courses:
   - id: arm64
     mark: A64
     name: ARM64 fieldnotes
-    url: https://arm64.ifkash.dev/
+    url: https://arm64.dotslasha.in/
     blurb: "A short static course on ARM64 assembly, with a register lab that runs in your browser."
     lessons: 35
     unit: lessons
@@ -64,7 +64,7 @@ courses:
   - id: ml
     mark: ML
     name: Machine learning
-    url: https://ml.ifkash.dev/
+    url: https://ml.dotslasha.in/
     blurb: "From scoring a guess to a variational autoencoder. Each chapter works an example by hand, then you implement it against checks."
     lessons: 69
     unit: lessons
@@ -78,7 +78,7 @@ courses:
   - id: gpu
     mark: GPU
     name: GPU programming
-    url: https://gpu.ifkash.dev/
+    url: https://gpu.dotslasha.in/
     blurb: "From the streaming multiprocessor to the kernels that train and serve models. Write CUDA C++ and Triton, and run every lab on an A100."
     lessons: 27
     unit: chapters
@@ -92,7 +92,7 @@ courses:
   - id: rocm
     mark: HIP
     name: GPU programming with ROCm and HIP
-    url: https://rocm.ifkash.dev/
+    url: https://rocm.dotslasha.in/
     blurb: "A very small course on an AMD integrated GPU: kernels, memory, parallel patterns, and races in HIP, with the CUDA equivalent of every call. Each lab is graded against a CPU result."
     lessons: 6
     unit: chapters
@@ -102,7 +102,7 @@ courses:
   - id: tpu
     mark: TPU
     name: Tiny TPU
-    url: https://tpu.ifkash.dev/
+    url: https://tpu.dotslasha.in/
     blurb: "How TPUs work, with a systolic array, a MAC unit, and a training chart you can drive in your browser."
     lessons: 10
     unit: lessons
@@ -112,7 +112,7 @@ courses:
   - id: qwen
     mark: LLM
     name: LLM inference engine
-    url: https://qwen.ifkash.dev/
+    url: https://qwen.dotslasha.in/
     blurb: "Build an inference engine for a Qwen hybrid model: kernels, the KV cache, the scheduler, and the server, with labs on an A100."
     lessons: 22
     unit: chapters
@@ -126,7 +126,7 @@ courses:
   - id: rl
     mark: RL
     name: Reinforcement learning
-    url: https://rl.ifkash.dev/
+    url: https://rl.dotslasha.in/
     blurb: "From a two-armed bandit to the methods that post-train language, image, speech, and robot models."
     lessons: 64
     unit: lessons
@@ -140,7 +140,7 @@ courses:
   - id: rl-stats
     mark: RLS
     name: RL, read as statistics
-    url: https://rl-stats.ifkash.dev/
+    url: https://rl-stats.dotslasha.in/
     blurb: "A short course that reads reinforcement learning as estimation: UCB as a confidence bound, TD as a biased estimator, baselines as control variates, RLHF as Bradley–Terry plus a prior. Each chapter runs a NumPy experiment."
     lessons: 11
     unit: chapters
@@ -152,7 +152,7 @@ courses:
   - id: speech
     mark: SP
     name: Speech and audio
-    url: https://speech.ifkash.dev/
+    url: https://speech.dotslasha.in/
     blurb: "From sampling and spectrograms to recognition, synthesis, and speech language models."
     lessons: 65
     unit: lessons

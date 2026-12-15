@@ -16,9 +16,9 @@ prereqs: []
 background: [softmax-numerics, running-max]
 course_links:
   - title: "Softmax and normalization"
-    url: "https://gpu.ifkash.dev/c/15-softmax-and-normalization"
+    url: "https://gpu.dotslasha.in/c/15-softmax-and-normalization"
   - title: "FlashAttention"
-    url: "https://gpu.ifkash.dev/c/16-flash-attention"
+    url: "https://gpu.dotslasha.in/c/16-flash-attention"
 self_check:
   - q: 'Why does an implementation compute $\operatorname{softmax}([1000, 1001])$ as $e^{x_i - 1001} / \sum_j e^{x_j - 1001}$, and what are the two outputs?'
     a: 'In float32, $e^{1000}$ overflows to infinity, so the naive formula returns `NaN`. Subtracting the maximum multiplies the numerator and denominator by the same constant, so the outputs are unchanged: $[0.2689, 0.7311]$. Every exponent is at most 0.'
@@ -191,4 +191,4 @@ Section 7 suggests fusing the softmax with the preceding layer to avoid a round 
 - [NVIDIA/online-softmax](https://github.com/NVIDIA/online-softmax) is the authors' benchmark code, linked in Section 5 of the paper.
 - Welford, "Note on a method for calculating corrected sums of squares and products" (Technometrics, 1962) is the online variance algorithm that inspired the update. It is reference [18] in the paper.
 - The [FlashAttention](/flashattention/) page on this site shows the same running-maximum rescale applied to attention, with a running weighted sum of values.
-- The course lesson [Softmax and normalization](https://gpu.ifkash.dev/c/15-softmax-and-normalization) covers the safe and online versions as GPU reductions.
+- The course lesson [Softmax and normalization](https://gpu.dotslasha.in/c/15-softmax-and-normalization) covers the safe and online versions as GPU reductions.

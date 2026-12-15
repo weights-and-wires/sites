@@ -18,9 +18,9 @@ prereqs:
 background: [hessian, least-squares, layer-wise-quantization]
 course_links:
   - title: "Quantization on Ampere"
-    url: "https://qwen.ifkash.dev/c/18-quantization"
+    url: "https://qwen.dotslasha.in/c/18-quantization"
   - title: "Quantized kernels"
-    url: "https://gpu.ifkash.dev/c/18-quantized-kernels"
+    url: "https://gpu.dotslasha.in/c/18-quantized-kernels"
 self_check:
   - q: 'For one row $w$ of a layer, the squared error in the output on inputs $X$ is $\lVert wX - \hat{w}X \rVert^2$. What is the Hessian of this error with respect to $\hat{w}$, and why does the paper need only one Hessian for the whole layer?'
     a: 'The Hessian is $H = 2XX^\top$. It depends on the layer inputs $X$ and not on any weight, and all rows of $W$ see the same inputs. So every row has the same $H$, and one inverse serves the whole layer (Section 4, Step 1).'

@@ -18,9 +18,9 @@ prereqs:
 background: [collective-communication, all-reduce, matrix-partitioning]
 course_links:
   - title: "Tensor parallelism"
-    url: "https://qwen.ifkash.dev/c/19-tensor-parallelism"
+    url: "https://qwen.dotslasha.in/c/19-tensor-parallelism"
   - title: "Overlap and parallelism"
-    url: "https://gpu.ifkash.dev/c/22-overlap-and-parallelism"
+    url: "https://gpu.dotslasha.in/c/22-overlap-and-parallelism"
 self_check:
   - q: 'You split $A$ by rows across 2 GPUs in $Y = \operatorname{GeLU}(XA)$, so GPU 1 computes $X_1A_1$ and GPU 2 computes $X_2A_2$. What must happen before the GeLU, and why does the paper split $A$ by columns instead?'
     a: 'The two partial products must be summed first, because $\operatorname{GeLU}(X_1A_1 + X_2A_2) \ne \operatorname{GeLU}(X_1A_1) + \operatorname{GeLU}(X_2A_2)$. For one pair of partial sums, $3$ and $-4$, the left side is $-0.1588$ and the right side is $2.9963$. That sum is a synchronization point (an all-reduce). A column split gives each GPU complete pre-activations for its own columns, so the GeLU runs locally and the synchronization point goes away (Section 3, Equation 3).'

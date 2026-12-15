@@ -1,7 +1,7 @@
 # Write a deep dive
 
 A deep dive teaches one external technical post, such as a blog post or a lab
-write-up, from first principles. It lives at `papers.ifkash.dev/dives/<id>/`
+write-up, from first principles. It lives at `papers.dotslasha.in/dives/<id>/`
 and uses the paper page layout, plus widgets that the reader can change and
 Python cells that run in the browser.
 
@@ -39,7 +39,7 @@ prereqs:                   # paper IDs from content/papers/
   - {id: ppo, reason: "One sentence on what this dive needs from PPO."}
 background: [policy-gradient]   # concept IDs from content/papers/concepts.yaml
 course_links:
-  - {title: "RL lesson 41: GRPO", url: "https://rl.ifkash.dev/..."}
+  - {title: "RL lesson 41: GRPO", url: "https://rl.dotslasha.in/..."}
 ---
 ```
 

@@ -1,6 +1,6 @@
 # Write a paper page
 
-This guide is the content contract for papers.ifkash.dev. Every page in
+This guide is the content contract for papers.dotslasha.in. Every page in
 `content/papers/<id>/` follows it, and the build fails on most violations.
 
 ## Files

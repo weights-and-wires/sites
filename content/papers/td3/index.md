@@ -20,11 +20,11 @@ prereqs:
 background: [deterministic-policy-gradient, maximization-bias, q-learning]
 course_links:
   - title: "Deterministic policy gradients: DDPG and TD3"
-    url: "https://rl.ifkash.dev/lessons/040-deterministic-policy-gradients"
+    url: "https://rl.dotslasha.in/lessons/040-deterministic-policy-gradients"
   - title: "Maximization bias and double learning"
-    url: "https://rl.ifkash.dev/lessons/018-maximization-bias"
+    url: "https://rl.dotslasha.in/lessons/018-maximization-bias"
   - title: "Offline reinforcement learning (builds the TD3+BC actor loss)"
-    url: "https://rl.ifkash.dev/lessons/053-offline-rl"
+    url: "https://rl.dotslasha.in/lessons/053-offline-rl"
 self_check:
   - q: 'An agent has 2 actions whose true values are both 0. A critic estimates each one as the truth plus independent $\mathcal{N}(0, 1)$ noise (Section 4). What is the expected value of the maximum estimate, and how does it change with 10 actions?'
     a: 'For two actions it is $1/\sqrt{\pi} \approx 0.5642$ even though the true maximum is 0. With 10 actions it is $1.5388$. Noise in the estimates is zero-mean, but the maximum picks the positive errors, so the bias grows with the number of candidates.'

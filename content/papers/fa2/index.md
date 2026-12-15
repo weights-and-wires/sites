@@ -18,9 +18,9 @@ prereqs:
 background: [warps, occupancy, non-matmul-flops]
 course_links:
   - title: "FlashAttention"
-    url: "https://gpu.ifkash.dev/c/16-flash-attention"
+    url: "https://gpu.dotslasha.in/c/16-flash-attention"
   - title: "FlashAttention"
-    url: "https://qwen.ifkash.dev/c/14-flash-attention"
+    url: "https://qwen.dotslasha.in/c/14-flash-attention"
 self_check:
   - q: 'A query row has the scores $[1, 0, 2, 1]$ against four value rows $(1, 2)$, $(3, 4)$, $(5, 6)$, $(7, 8)$, split into two blocks of two. After block 1 the FlashAttention-2 state is $m = 1$, $\ell = 1.3679$, and the unscaled output is $\tilde O = (2.1036, 3.4715)$. Run block 2 and give the final $O$ and the logsumexp $L$.'
     a: 'The block maximum is 2, so $m^{(2)} = 2$ and the rescale factor is $e^{1-2} = 0.3679$. The new weights are $e^{[2,1]-2} = [1, 0.3679]$. Then $\ell^{(2)} = 0.3679 \cdot 1.3679 + 1.3679 = 1.8711$ and $\tilde O^{(2)} = 0.3679 \cdot (2.1036, 3.4715) + 1 \cdot (5, 6) + 0.3679 \cdot (7, 8) = (8.3490, 10.2201)$. One division at the end gives $O = \tilde O^{(2)} / \ell^{(2)} = (4.4621, 5.4621)$, and $L = m + \log \ell = 2 + 0.6265 = 2.6265$.'

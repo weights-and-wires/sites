@@ -18,11 +18,11 @@ prereqs:
 background: [monte-carlo-tree-search, supervised-policy-learning]
 course_links:
   - title: "Monte Carlo tree search"
-    url: "https://rl.ifkash.dev/lessons/022-monte-carlo-tree-search"
+    url: "https://rl.dotslasha.in/lessons/022-monte-carlo-tree-search"
   - title: "The policy gradient"
-    url: "https://rl.ifkash.dev/lessons/031-the-policy-gradient"
+    url: "https://rl.dotslasha.in/lessons/031-the-policy-gradient"
   - title: "Many agents and self-play"
-    url: "https://rl.ifkash.dev/lessons/061-multi-agent-and-self-play"
+    url: "https://rl.dotslasha.in/lessons/061-multi-agent-and-self-play"
 self_check:
   - q: 'The value network is trained on 30 million positions, each taken from a different self-play game, and not on every position of fewer games. Why?'
     a: 'Successive positions of one game differ by a single stone but share one outcome label $z$. A large network can memorize which game a position comes from and reproduce $z$ without learning to evaluate. The paper measured a test MSE of 0.37 against a training MSE of 0.19 with whole KGS games, and 0.234 against 0.226 with one position per game. This is the same problem that DQN faces with consecutive frames.'

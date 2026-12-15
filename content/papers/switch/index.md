@@ -18,9 +18,9 @@ prereqs:
 background: [top-k-routing, load-balancing]
 course_links:
   - title: "Mixtures of experts: routing, the router's gradient, and balance"
-    url: "https://ml.ifkash.dev/lessons/082-mixtures-of-experts"
+    url: "https://ml.dotslasha.in/lessons/082-mixtures-of-experts"
   - title: "Mixture-of-experts and sparse kernels"
-    url: "https://gpu.ifkash.dev/c/20-moe-and-sparse-kernels"
+    url: "https://gpu.dotslasha.in/c/20-moe-and-sparse-kernels"
 self_check:
   - q: 'Which sub-layer of a Transformer block does a Switch layer replace, and what happens to a token that the layer drops because its expert is full?'
     a: 'It replaces the position-wise feed-forward network. The attention sub-layer stays. A dropped token skips the layer, and the residual connection carries its representation, unchanged, to the next layer, so the token is not zeroed.'

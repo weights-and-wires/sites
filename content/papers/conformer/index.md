@@ -22,13 +22,13 @@ prereqs:
 background: [depthwise-convolution, relative-position]
 course_links:
   - title: "Conformers and SpecAugment"
-    url: "https://speech.ifkash.dev/lessons/037-conformers-and-specaugment"
+    url: "https://speech.dotslasha.in/lessons/037-conformers-and-specaugment"
   - title: "Transducers"
-    url: "https://speech.ifkash.dev/lessons/034-transducers"
+    url: "https://speech.dotslasha.in/lessons/034-transducers"
   - title: "Convolution and receptive field"
-    url: "https://ml.ifkash.dev/lessons/046-convolution-and-receptive-field"
+    url: "https://ml.dotslasha.in/lessons/046-convolution-and-receptive-field"
   - title: "Position encodings"
-    url: "https://ml.ifkash.dev/lessons/062-position-encodings"
+    url: "https://ml.dotslasha.in/lessons/062-position-encodings"
 self_check:
   - q: 'A depthwise convolution with kernel size $k = 32$ acts on $d = 256$ channels. How many weights does it have, and how many would a full convolution from $d$ to $d$ channels with the same kernel have?'
     a: 'The depthwise convolution has $k \cdot d = 8192$ weights, one length-32 filter per channel. A full convolution has $k \cdot d \cdot d = 2{,}097{,}152$ weights, which is $d = 256$ times more. The depthwise version never mixes channels, so the pointwise convolutions in the module do the channel mixing.'
@@ -170,7 +170,7 @@ The paper reports these results on LibriSpeech test-clean and test-other (Table 
 ## Pitfalls
 
 - **Padding an even kernel.** The paper's kernel of 32 is even, so symmetric padding changes the output length. Many implementations use 31 or pad asymmetrically. If you pad by $k // 2$ on the left for an even $k$, every output is shifted by one frame against the rule on this page. Exercise 1 tests the even case.
-- **Batch norm statistics over padding.** Batch normalization in training mode averages over every frame, including the padding of short utterances in a batch. The depthwise convolution also reads padded frames at the end of an utterance. Zero the padded frames before the depthwise step and evaluate in evaluation mode. See [Conformers and SpecAugment](https://speech.ifkash.dev/lessons/037-conformers-and-specaugment).
+- **Batch norm statistics over padding.** Batch normalization in training mode averages over every frame, including the padding of short utterances in a batch. The depthwise convolution also reads padded frames at the end of an utterance. Zero the padded frames before the depthwise step and evaluate in evaluation mode. See [Conformers and SpecAugment](https://speech.dotslasha.in/lessons/037-conformers-and-specaugment).
 - **Taking the half-step residual out.** Using $x + \mathrm{FFN}(x)$ for both feed-forward modules is the full-step variant. The paper's ablation (Table 5) shows it is worse on test-other, 4.5 against 4.3. The script gives $y = 30$ instead of 9 on the toy example.
 - **Putting the convolution first.** Table 4 reports convolution before attention at 4.5 on dev-other against 4.4 after it. The gap is small, so the evidence is a few tenths of a percent, and the paper reports no variance across runs.
 - **Treating the ablations as large effects.** Most Table 3 and Table 5 differences are 0.1 to 0.3 absolute WER, and the paper reports no variance across runs and rounds most WERs to one decimal. Read them as directional.

@@ -18,9 +18,9 @@ prereqs:
 background: [kv-cache, virtual-memory-and-paging, fragmentation]
 course_links:
   - title: "Paged attention"
-    url: "https://qwen.ifkash.dev/c/15-paged-attention"
+    url: "https://qwen.dotslasha.in/c/15-paged-attention"
   - title: "The KV cache"
-    url: "https://qwen.ifkash.dev/c/09-the-kv-cache"
+    url: "https://qwen.dotslasha.in/c/09-the-kv-cache"
 self_check:
   - q: 'A model has 40 layers and hidden size 5120, and stores keys and values in fp16. How many bytes of KV cache does one token need?'
     a: 'Keys and values are two vectors of 5120 numbers per layer, and fp16 takes 2 bytes, so a token needs $2 \times 5120 \times 40 \times 2 = 819{,}200$ bytes, which is 800 KiB. A 2048-token request needs about 1.56 GiB.'

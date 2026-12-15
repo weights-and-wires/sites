@@ -18,15 +18,15 @@ prereqs:
 background: [model-based-rl, latent-dynamics]
 course_links:
   - title: "World models and MuZero"
-    url: "https://rl.ifkash.dev/lessons/044-world-models-and-muzero"
+    url: "https://rl.dotslasha.in/lessons/044-world-models-and-muzero"
   - title: "Learning a model and planning with it"
-    url: "https://rl.ifkash.dev/lessons/043-model-based-rl"
+    url: "https://rl.dotslasha.in/lessons/043-model-based-rl"
   - title: "n-step returns"
-    url: "https://rl.ifkash.dev/lessons/019-n-step-returns"
+    url: "https://rl.dotslasha.in/lessons/019-n-step-returns"
   - title: "Monte Carlo tree search"
-    url: "https://rl.ifkash.dev/lessons/022-monte-carlo-tree-search"
+    url: "https://rl.dotslasha.in/lessons/022-monte-carlo-tree-search"
   - title: "AlphaZero: learning from self-play"
-    url: "https://rl.ifkash.dev/lessons/062-alphazero-self-play"
+    url: "https://rl.dotslasha.in/lessons/062-alphazero-self-play"
 self_check:
   - q: 'The pUCT rule of Equation 2 multiplies the bonus by $c_1 + \log\frac{\sum_b N(s,b) + c_2 + 1}{c_2}$, with $c_1 = 1.25$ and $c_2 = 19652$. How large is that factor at $\sum_b N = 0$ and at $\sum_b N = 800$, and what does that say about the log term at the search budgets of the paper?'
     a: 'The factor is 1.2501 at 0 visits and 1.2900 at 800 visits (computed by `scripts/pucb_example.py`). At 800 simulations the log term adds only 0.04 to $c_1$, so for board games it is almost a constant. It starts to matter only when a node has tens of thousands of visits, where it grows the exploration weight slowly, to 3.06 at 100,000 visits.'

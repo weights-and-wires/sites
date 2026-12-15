@@ -22,9 +22,9 @@ prereqs:
 background: [gpu-memory-hierarchy, sram-vs-hbm, tiling, recomputation]
 course_links:
   - title: "FlashAttention"
-    url: "https://gpu.ifkash.dev/c/16-flash-attention"
+    url: "https://gpu.dotslasha.in/c/16-flash-attention"
   - title: "FlashAttention"
-    url: "https://qwen.ifkash.dev/c/14-flash-attention"
+    url: "https://qwen.dotslasha.in/c/14-flash-attention"
 self_check:
   - q: 'A row of scores is split into the blocks $[0, 0]$ and $[1, 3]$. Block 1 has $(m, \ell) = (0, 2)$. Block 2 has $(m, \ell) = (3, 1.1353)$. Merge them, and say what the merged $\ell$ equals.'
     a: 'The merged maximum is $\max(0, 3) = 3$. The merged normalizer is $\ell = e^{0-3} \cdot 2 + e^{3-3} \cdot 1.1353 = 0.0996 + 1.1353 = 1.2349$. That equals $\sum_j e^{x_j - 3}$ over the whole row $[0, 0, 1, 3]$, which is the point of the merge: no block needs the others.'

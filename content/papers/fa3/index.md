@@ -20,13 +20,13 @@ prereqs:
 background: [hopper-tma-and-wgmma, warp-specialization]
 course_links:
   - title: "FlashAttention"
-    url: "https://gpu.ifkash.dev/c/16-flash-attention"
+    url: "https://gpu.dotslasha.in/c/16-flash-attention"
   - title: "Hopper GEMM"
-    url: "https://gpu.ifkash.dev/c/26-hopper-gemm"
+    url: "https://gpu.dotslasha.in/c/26-hopper-gemm"
   - title: "Pipelining and asynchronous copies"
-    url: "https://gpu.ifkash.dev/c/12-pipelining-and-async-copies"
+    url: "https://gpu.dotslasha.in/c/12-pipelining-and-async-copies"
   - title: "FP8, MXFP4, and NVFP4"
-    url: "https://gpu.ifkash.dev/c/33-fp8-and-fp4"
+    url: "https://gpu.dotslasha.in/c/33-fp8-and-fp4"
 self_check:
   - q: 'A query row has the state $m = 2$, $\ell = 1.1353$, $\tilde O = (1, 0.1353)$ after block 1. Block 2 has the scores $[3, 1]$ and the values $(1, 1)$ and $(2, 0)$. What are the rescale factor, the new $\ell$, and the new $\tilde O$?'
     a: 'The maximum grows from 2 to 3, so the factor is $e^{2-3} = 0.3679$. The new weights are $e^{[3,1]-3} = [1, 0.1353]$. Then $\ell = 0.3679 \cdot 1.1353 + 1 + 0.1353 = 1.5530$ and $\tilde O = 0.3679 \cdot (1, 0.1353) + 1 \cdot (1, 1) + 0.1353 \cdot (2, 0) = (1.6386, 1.0498)$. Dividing by $\ell$ gives $O = (1.0551, 0.6760)$.'
@@ -91,7 +91,7 @@ Exercise 1 asks you to implement this loop.
 
 **Tiny example, computed by `scripts/circular_buffer.py`.** Take $s = 2$ stages, $T_c = 6$ blocks, a load time of 1 unit, and a consumer step of 3 units. The slots go 0, 1, 0, 1, 0, 1. The producer waits only for $j = 2, \dots, 5$, because the first $s$ iterations find empty slots. The consumer is busy for 18 of 19 units, and its only idle time is the first load. This is a toy timing, not a measurement. It shows why the loads disappear from the critical path when the loads are faster than the compute.
 
-The [Hopper GEMM](https://gpu.ifkash.dev/c/26-hopper-gemm) lesson builds the same producer-consumer pair for a GEMM, and the [pipelining](https://gpu.ifkash.dev/c/12-pipelining-and-async-copies) lesson explains the barriers.
+The [Hopper GEMM](https://gpu.dotslasha.in/c/26-hopper-gemm) lesson builds the same producer-consumer pair for a GEMM, and the [pipelining](https://gpu.dotslasha.in/c/12-pipelining-and-async-copies) lesson explains the barriers.
 
 ### Ping-pong scheduling hides the softmax
 

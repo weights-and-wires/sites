@@ -22,13 +22,13 @@ prereqs:
 background: [rmsnorm, swiglu, top-k-routing, active-vs-total-parameters, kv-cache, weight-decay]
 course_links:
   - title: "Mixtures of experts: routing, the router's gradient, and balance"
-    url: "https://ml.ifkash.dev/lessons/082-mixtures-of-experts"
+    url: "https://ml.dotslasha.in/lessons/082-mixtures-of-experts"
   - title: "Normalisation layers: batch norm, layer norm, and their gradients"
-    url: "https://ml.ifkash.dev/lessons/040-normalisation-layers"
+    url: "https://ml.dotslasha.in/lessons/040-normalisation-layers"
   - title: "Scaling a learning rate with width, and the Muon update"
-    url: "https://ml.ifkash.dev/lessons/074-optimiser-scaling-rules"
+    url: "https://ml.dotslasha.in/lessons/074-optimiser-scaling-rules"
   - title: "Pretraining data: dedup, filtering, and mixing"
-    url: "https://ml.ifkash.dev/lessons/072-pretraining-data"
+    url: "https://ml.dotslasha.in/lessons/072-pretraining-data"
 self_check:
   - q: 'A MoVA layer routes each token to 4 of 64 value experts. Why doesn''t its KV cache grow by a factor of 4 compared with GQA?'
     a: 'The router mixes the 4 expert outputs into one value vector per KV head before attention runs (Section 2.2, Equation 6). Only that mixed value is cached, so the cache holds the same keys and values per token as GQA. The attention computation itself is unchanged, which is also why MoVA works with FlashAttention.'

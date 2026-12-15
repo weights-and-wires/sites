@@ -22,9 +22,9 @@ prereqs:
 background: [masked-language-modeling, cross-entropy, autoregressive-language-modeling, elbo, expectation]
 course_links:
   - title: "Diffusion language models"
-    url: "https://ml.ifkash.dev/lessons/087-diffusion-language-models"
+    url: "https://ml.dotslasha.in/lessons/087-diffusion-language-models"
   - title: "Diffusion models"
-    url: "https://ml.ifkash.dev/lessons/086-diffusion-models"
+    url: "https://ml.dotslasha.in/lessons/086-diffusion-models"
 self_check:
   - q: 'A sequence has $L = 8$ tokens and the forward process draws $t = 0.25$. How many tokens does it mask on average, what weight does Equation 3 give the loss, and how likely is a draw that masks nothing?'
     a: 'Each token is masked with probability $t$, so the mean is $L t = 2$ tokens. The loss weight is $1/t = 4$. The chance that no token is masked is $(1 - t)^L = 0.75^8 \approx 0.1001$. A draw with no masks contributes zero loss, which is part of why the paper averages over many values of $t$.'

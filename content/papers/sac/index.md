@@ -20,9 +20,9 @@ prereqs:
 background: [entropy-regularization, reparameterization-trick]
 course_links:
   - title: "Maximum-entropy reinforcement learning"
-    url: "https://rl.ifkash.dev/lessons/041-maximum-entropy-rl"
+    url: "https://rl.dotslasha.in/lessons/041-maximum-entropy-rl"
   - title: "Soft actor-critic"
-    url: "https://rl.ifkash.dev/lessons/042-soft-actor-critic"
+    url: "https://rl.dotslasha.in/lessons/042-soft-actor-critic"
 self_check:
   - q: 'DDPG''s actor gradient multiplies $\nabla_a Q$ by $\nabla_\theta \mu$. Take SAC''s policy $a = \mu + \sigma\epsilon$ with $\mu = 0.5$, $\sigma = 1$, one noise draw $\epsilon = 1$, and the critic $Q(a) = -(a - 2)^2$. What does Equation 13 give for the gradient of $J_\pi$ with respect to $\mu$, and which way does a descent step move $\mu$?'
     a: 'The sample action is $a = 1.5$ and $\nabla_a Q = -2(1.5 - 2) = 1$. For the mean, the two $\log \pi$ terms in Equation 13 cancel, because $\partial_\mu \log \pi = \epsilon/\sigma$ and $\nabla_a \log \pi \cdot \partial_\mu f = -\epsilon/\sigma$. That leaves $\nabla_\mu J_\pi = -\nabla_a Q = -1$. Descent moves $\mu$ up, toward the critic''s peak at $a = 2$. This is DDPG''s signal on the mean. The entropy term only acts through $\sigma$.'

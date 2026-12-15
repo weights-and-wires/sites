@@ -20,9 +20,9 @@ prereqs:
 background: [linear-recurrences, parallel-scan, state-space-models]
 course_links:
   - title: "Linear attention and the gated delta rule"
-    url: "https://qwen.ifkash.dev/c/06-gated-delta-rule"
+    url: "https://qwen.dotslasha.in/c/06-gated-delta-rule"
   - title: "Scan and histogram"
-    url: "https://gpu.ifkash.dev/c/07-scan-and-histogram"
+    url: "https://gpu.dotslasha.in/c/07-scan-and-histogram"
 self_check:
   - q: 'The recurrence $h_t = a_t h_{t-1} + b_t$ looks sequential. Which property of the pairs $(a_t, b_t)$ lets a scan compute every $h_t$ in $O(\log L)$ rounds, and why does the order of the two arguments of the operator matter?'
     a: 'Composing two steps $h \mapsto a_1 h + b_1$ and $h \mapsto a_2 h + b_2$ gives another step of the same form, $(a_2 a_1,\; a_2 b_1 + b_2)$, and this operator is associative, so partial results can be combined in any grouping. It is not commutative, because "first step 1, then step 2" differs from the reverse: with $p = (0.5, 1)$ and $q = (0.25, 2)$, composing $p$ then $q$ gives $b = 2.25$ and $q$ then $p$ gives $b = 2.0$.'

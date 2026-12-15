@@ -22,9 +22,9 @@ prereqs:
 background: [power-laws, flops-estimate-6nd, curve-fitting, floating-point-formats, quantization]
 course_links:
   - title: "Scaling laws and the compute budget"
-    url: "https://ml.ifkash.dev/lessons/073-scaling-laws"
+    url: "https://ml.dotslasha.in/lessons/073-scaling-laws"
   - title: "FP8, MXFP4, and NVFP4"
-    url: "https://gpu.ifkash.dev/c/33-fp8-and-fp4"
+    url: "https://gpu.dotslasha.in/c/33-fp8-and-fp4"
 self_check:
   - q: 'A model has $N = 10^9$ parameters and the weights use 4 bits. The paper models the weights as $N_{\text{eff}} = N(1 - e^{-P_w/\gamma_w})$ with $\gamma_w = 2.6745$. How many effective parameters does the model have, and what happens at 8 bits?'
     a: 'At 4 bits, $1 - e^{-4/2.6745} = 0.7759$, so $N_{\text{eff}} \approx 7.76 \times 10^8$. At 8 bits the factor is 0.9498. The first bits matter most, and the curve saturates (Section 4.1).'
@@ -158,5 +158,5 @@ Table 2 doesn't label $\gamma_{\text{post}}$. This page takes the unlabeled row 
 - [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556), by Hoffmann et al., is the law that this paper extends. See [the Chinchilla page](/chinchilla/) on this site.
 - [GPTQ](https://arxiv.org/abs/2210.17323), by Frantar et al., is the post-training quantizer the paper uses. See [the GPTQ page](/gptq/).
 - [FP8 Formats for Deep Learning](https://arxiv.org/abs/2209.05433), by Micikevicius et al., defines the 8-bit formats. See [the FP8 page](/fp8/).
-- [Scaling laws and the compute budget](https://ml.ifkash.dev/lessons/073-scaling-laws) is the course lesson on the underlying fits.
-- [FP8, MXFP4, and NVFP4](https://gpu.ifkash.dev/c/33-fp8-and-fp4) is the course chapter on the low-precision formats.
+- [Scaling laws and the compute budget](https://ml.dotslasha.in/lessons/073-scaling-laws) is the course lesson on the underlying fits.
+- [FP8, MXFP4, and NVFP4](https://gpu.dotslasha.in/c/33-fp8-and-fp4) is the course chapter on the low-precision formats.

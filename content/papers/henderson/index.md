@@ -22,9 +22,9 @@ prereqs:
 background: [bootstrap-confidence-interval, statistical-significance, mean-and-variance]
 course_links:
   - title: "Evaluating RL honestly"
-    url: "https://rl.ifkash.dev/lessons/059-evaluating-rl"
+    url: "https://rl.dotslasha.in/lessons/059-evaluating-rl"
   - title: "Debugging RL runs"
-    url: "https://rl.ifkash.dev/lessons/060-debugging-rl-runs"
+    url: "https://rl.dotslasha.in/lessons/060-debugging-rl-runs"
 self_check:
   - q: 'You train a new algorithm on 3 seeds and a baseline on 3 seeds, and the new algorithm has the higher mean final return. The paper ran 10 seeds of one TRPO configuration on HalfCheetah and split them into two groups of 5. What did that experiment show, and what does it imply for your 3-versus-3 comparison?'
     a: 'The two groups of 5 gave learning curves that a two-sample t-test over the training distribution called different ($t = -9.0916$, $p = 0.0016$ in the Figure 5 caption), although they came from the same algorithm and hyperparameters. The only difference was the random seeds. A gap between two small groups can be seed luck, so 3 versus 3 with a higher mean is not evidence. You need more seeds and an interval or a test.'

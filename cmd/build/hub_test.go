@@ -37,7 +37,7 @@ func TestHubRendersProgressOnlyForOptedInCourses(t *testing.T) {
 	html, assets := renderHub(t)
 	want := []string{"ml", "rl", "speech", "gpu", "qwen"}
 	for _, id := range want {
-		attr := `data-progress-url="https://` + id + `.ifkash.dev/api/progress/summary"`
+		attr := `data-progress-url="https://` + id + `.dotslasha.in/api/progress/summary"`
 		if !strings.Contains(html, attr) {
 			t.Errorf("hub page lacks %s", attr)
 		}
@@ -49,7 +49,7 @@ func TestHubRendersProgressOnlyForOptedInCourses(t *testing.T) {
 		t.Errorf("progress placeholders = %d, want %d", got, len(want))
 	}
 	for _, id := range []string{"os", "cpu", "tpu", "arm64"} {
-		if strings.Contains(html, "https://"+id+".ifkash.dev/api/progress") {
+		if strings.Contains(html, "https://"+id+".dotslasha.in/api/progress") {
 			t.Errorf("course %s must not render a progress URL", id)
 		}
 	}

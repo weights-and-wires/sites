@@ -18,13 +18,13 @@ prereqs:
 background: [radix-tree, prefix-caching]
 course_links:
   - title: "Prefix caching and radix trees"
-    url: "https://qwen.ifkash.dev/c/15a-prefix-caching-and-radix-trees"
+    url: "https://qwen.dotslasha.in/c/15a-prefix-caching-and-radix-trees"
   - title: "Constrained decoding"
-    url: "https://qwen.ifkash.dev/c/11a-constrained-decoding"
+    url: "https://qwen.dotslasha.in/c/11a-constrained-decoding"
   - title: "Scheduling policy, routing, and the cluster"
-    url: "https://qwen.ifkash.dev/c/16b-scheduling-policy-and-routing"
+    url: "https://qwen.dotslasha.in/c/16b-scheduling-policy-and-routing"
   - title: "Paged attention"
-    url: "https://qwen.ifkash.dev/c/15-paged-attention"
+    url: "https://qwen.dotslasha.in/c/15-paged-attention"
 self_check:
   - q: 'A radix tree stores the token sequence $[1, 2, 3, 4]$ as one edge. You insert $[1, 2, 5]$. Which nodes does the tree hold afterwards, and how many tokens did the insertion add?'
     a: 'The edge splits after token 2. The tree holds a shared node $(1, 2)$ with two children, $(3, 4)$ and $(5)$, so it has 3 nodes and 5 stored tokens. The insertion added 1 token, because $[1, 2]$ was already cached.'

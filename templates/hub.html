@@ -1,12 +1,13 @@
 {{define "page"}}{{with .Hub}}
 <section class="hero hero-single hub-hero">
   <div>
-    <span class="kicker">Courses · ifkash.dev</span>
+    <span class="kicker">Courses · dotslasha.in</span>
     <h1>{{.Title}}</h1>
     <p class="lede">{{.Lede}}</p>
     <div class="hero-actions">
       <a class="button button-primary roadmap-main" href="#roadmap">See the roadmap</a>
       <a class="button button-primary roadmap-alt" href="#all-courses">Pick a course</a>
+      <a class="button button-primary" href="https://slate.dotslasha.in/" target="_blank" rel="noopener">Learn with Slate</a>
     </div>
     <div class="hero-meta"><span>{{len .Courses}} courses</span><span>{{.TotalLessons}} lessons and chapters</span><span>Reading is open to everyone</span><span>Exercises and labs need a sign-in. Accounts are given out by the course owner.</span></div>
   </div>
@@ -27,7 +28,7 @@
       <div class="course-main">
         <h4><a href="{{.URL}}">{{.Name}}</a></h4>
         <p>{{.Blurb}}</p>
-        {{if .Paths}}<div class="path-links"><span class="kicker">Read alongside</span><ul>{{range .Paths}}<li><a href="https://papers.ifkash.dev/paths/{{.ID}}/">{{.Title}}</a></li>{{end}}</ul></div>{{end}}
+        {{if .Paths}}<div class="path-links"><span class="kicker">Read alongside</span><ul>{{range .Paths}}<li><a href="https://papers.dotslasha.in/paths/{{.ID}}/">{{.Title}}</a></li>{{end}}</ul></div>{{end}}
       </div>
       <div class="course-meta">
         <span class="course-count">{{if .Count}}{{.Count}} {{.Unit}}{{end}}</span>

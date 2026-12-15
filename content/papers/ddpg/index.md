@@ -18,9 +18,9 @@ prereqs:
 background: [deterministic-policy-gradient, ornstein-uhlenbeck-noise]
 course_links:
   - title: "Deep Q-networks"
-    url: "https://rl.ifkash.dev/lessons/026-deep-q-networks"
+    url: "https://rl.dotslasha.in/lessons/026-deep-q-networks"
   - title: "Deterministic policy gradients: DDPG and TD3"
-    url: "https://rl.ifkash.dev/lessons/040-deterministic-policy-gradients"
+    url: "https://rl.dotslasha.in/lessons/040-deterministic-policy-gradients"
 self_check:
   - q: 'A target network follows its source with $\tau = 0.001$ (Section 7). Roughly how many updates pass before it has closed half of a fixed gap to the source?'
     a: 'The gap shrinks by a factor $(1 - \tau)$ per update, so you need the smallest $n$ with $0.999^n \le 0.5$. That is $n = 693$. A target that tracks a source moving at a steady speed lags it by about $1/\tau = 1000$ updates, which is why the targets change slowly and the critic sees a nearly fixed regression problem.'

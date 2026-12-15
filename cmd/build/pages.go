@@ -153,7 +153,7 @@ func (b *builder) writeSitePages(base Page, papers []content.Paper, paths []cont
 		path, tmpl, title, desc string
 		extra                   any
 	}{
-		{"index.html", "papers_home.html", "Papers · ifkash.dev", "Paper pages with prerequisites and in-browser exercises.", home},
+		{"index.html", "papers_home.html", "Papers · dotslasha.in", "Paper pages with prerequisites and in-browser exercises.", home},
 		{"graph/index.html", "graph.html", "Prerequisite graph · Papers", "Every paper and what it builds on, as a layered graph.", gv},
 		{"paths/index.html", "paths.html", "Reading paths · Papers", "Ordered reading lists from first principles to current models.", pathViews},
 		{"tracks/index.html", "tracks.html", "Tracks · Papers", "Papers grouped by topic.", tracks},

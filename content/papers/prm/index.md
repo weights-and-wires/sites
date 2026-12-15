@@ -20,11 +20,11 @@ prereqs:
 background: [process-vs-outcome-supervision, best-of-n]
 course_links:
   - title: "Process rewards and test-time search"
-    url: "https://rl.ifkash.dev/lessons/076-process-rewards-and-search"
+    url: "https://rl.dotslasha.in/lessons/076-process-rewards-and-search"
   - title: "Credit assignment for LLMs"
-    url: "https://rl.ifkash.dev/lessons/077-credit-assignment-for-llms"
+    url: "https://rl.dotslasha.in/lessons/077-credit-assignment-for-llms"
   - title: "Reward models"
-    url: "https://rl.ifkash.dev/lessons/067-reward-models"
+    url: "https://rl.dotslasha.in/lessons/067-reward-models"
 self_check:
   - q: 'A solution has five steps and the first mistake is in step 3. Which step labels does process supervision collect, and what does outcome supervision collect?'
     a: 'Process supervision labels steps 1 and 2 as correct and step 3 as incorrect, then stops (Section 2.6). Outcome supervision gives one label for the whole solution, here "wrong", and the ORM uses that same target at every position (Appendix E). The outcome label cannot say that steps 1 and 2 were fine.'

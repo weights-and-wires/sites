@@ -1,4 +1,4 @@
-# Builds papers.ifkash.dev and courses.ifkash.dev into one static Go binary.
+# Builds papers.dotslasha.in and courses.dotslasha.in into one static Go binary.
 #   1. node: installs KaTeX and the CodeMirror bundler (esbuild).
 #   2. pyodide: downloads the pinned Pyodide core and NumPy, checking SHA-256.
 #   3. go: renders the sites (calling Node for KaTeX and the editor bundle),

@@ -25,13 +25,13 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Lesson URL prefix -> (GitHub repository, lesson folder).
 COURSES = {
-    "https://ml.ifkash.dev/lessons/": ("weights-and-wires/ml", "content/lessons"),
-    "https://rl.ifkash.dev/lessons/": ("weights-and-wires/rl", "content/lessons"),
-    "https://speech.ifkash.dev/lessons/": ("weights-and-wires/speech", "content/lessons"),
-    "https://gpu.ifkash.dev/c/": ("kashifulhaque/learn-gpu", "content/chapters"),
-    "https://qwen.ifkash.dev/c/": ("kashifulhaque/learn-inference", "content/chapters"),
+    "https://ml.dotslasha.in/lessons/": ("weights-and-wires/ml", "content/lessons"),
+    "https://rl.dotslasha.in/lessons/": ("weights-and-wires/rl", "content/lessons"),
+    "https://speech.dotslasha.in/lessons/": ("weights-and-wires/speech", "content/lessons"),
+    "https://gpu.dotslasha.in/c/": ("kashifulhaque/learn-gpu", "content/chapters"),
+    "https://qwen.dotslasha.in/c/": ("kashifulhaque/learn-inference", "content/chapters"),
 }
-URL = re.compile(r"https://(?:ml|rl|speech|gpu|qwen)\.ifkash\.dev/(?:lessons|c)/[A-Za-z0-9_-]+")
+URL = re.compile(r"https://(?:ml|rl|speech|gpu|qwen)\.dotslasha\.in/(?:lessons|c)/[A-Za-z0-9_-]+")
 
 
 def token():

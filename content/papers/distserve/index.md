@@ -18,13 +18,13 @@ prereqs:
 background: [goodput, slos]
 course_links:
   - title: "Disaggregated prefill and decode"
-    url: "https://qwen.ifkash.dev/c/17b-disaggregated-serving"
+    url: "https://qwen.dotslasha.in/c/17b-disaggregated-serving"
   - title: "A model of step time and goodput"
-    url: "https://qwen.ifkash.dev/c/17a-performance-model"
+    url: "https://qwen.dotslasha.in/c/17a-performance-model"
   - title: "Benchmarks that mean something"
-    url: "https://qwen.ifkash.dev/c/17-benchmarks"
+    url: "https://qwen.dotslasha.in/c/17-benchmarks"
   - title: "Continuous batching"
-    url: "https://qwen.ifkash.dev/c/16-continuous-batching"
+    url: "https://qwen.dotslasha.in/c/16-continuous-batching"
 self_check:
   - q: 'Sarathi-Serve keeps decodes smooth by adding chunks of a prompt to each decode iteration. Why does DistServe say that this still cannot remove the interference between the two phases?'
     a: 'Every decode in a hybrid batch still waits for the prefill chunk that shares its iteration, so its time per output token rises. A chunk far below the size that saturates the GPU lengthens the prefill, and each later chunk re-reads the KV cache of the earlier chunks, which costs $O(N^2)$ chunk loads for $N$ chunks (Section 2.3).'
