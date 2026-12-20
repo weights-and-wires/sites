@@ -7,8 +7,10 @@ import (
 	"strings"
 )
 
-// The CSP is font-src 'self', so Geist and Geist Mono are self-hosted: the
-// woff2 files come from the @fontsource-variable packages (npm ci), get a
+// The CSP is font-src 'self', so every face is self-hosted: Bricolage
+// Grotesque for display, Inter for body text, Newsreader italic for accents,
+// and JetBrains Mono for code. The woff2 files come from the
+// @fontsource-variable packages (npm ci), get a
 // content hash in their name like every other asset, and are served from
 // /assets/fonts/. The @font-face rules go at the top of the site stylesheet.
 
@@ -21,11 +23,15 @@ var fontFaces = []struct {
 	family, pkg, file, style, weights, ranges string
 	body                                      bool
 }{
-	{"Geist", "geist", "geist-latin-wght-normal", "normal", "100 900", unicodeLatin, true},
-	{"Geist", "geist", "geist-latin-ext-wght-normal", "normal", "100 900", unicodeLatinExt, false},
-	{"Geist", "geist", "geist-latin-wght-italic", "italic", "100 900", unicodeLatin, false},
-	{"Geist Mono", "geist-mono", "geist-mono-latin-wght-normal", "normal", "100 900", unicodeLatin, false},
-	{"Geist Mono", "geist-mono", "geist-mono-latin-ext-wght-normal", "normal", "100 900", unicodeLatinExt, false},
+	{"Inter", "inter", "inter-latin-wght-normal", "normal", "100 900", unicodeLatin, true},
+	{"Inter", "inter", "inter-latin-ext-wght-normal", "normal", "100 900", unicodeLatinExt, false},
+	{"Inter", "inter", "inter-latin-wght-italic", "italic", "100 900", unicodeLatin, false},
+	{"Bricolage Grotesque", "bricolage-grotesque", "bricolage-grotesque-latin-opsz-normal", "normal", "200 800", unicodeLatin, false},
+	{"Bricolage Grotesque", "bricolage-grotesque", "bricolage-grotesque-latin-ext-opsz-normal", "normal", "200 800", unicodeLatinExt, false},
+	{"Newsreader", "newsreader", "newsreader-latin-opsz-italic", "italic", "200 800", unicodeLatin, false},
+	{"JetBrains Mono", "jetbrains-mono", "jetbrains-mono-latin-wght-normal", "normal", "100 800", unicodeLatin, false},
+	{"JetBrains Mono", "jetbrains-mono", "jetbrains-mono-latin-ext-wght-normal", "normal", "100 800", unicodeLatinExt, false},
+	{"JetBrains Mono", "jetbrains-mono", "jetbrains-mono-latin-wght-italic", "italic", "100 800", unicodeLatin, false},
 }
 
 // fonts returns the @font-face CSS, the hashed files to write (keyed by their
