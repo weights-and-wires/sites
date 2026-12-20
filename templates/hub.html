@@ -19,7 +19,7 @@
 </section>
 
 <section id="all-courses" class="course-index" aria-labelledby="all-courses-title">
-  <div class="section-heading"><div><span class="kicker">All courses</span><h2 id="all-courses-title">Pick a course</h2></div><p>Counts come from each course's content at build time.</p></div>
+  <div class="section-heading"><div><span class="kicker">All courses</span><h2 id="all-courses-title">Pick a course</h2></div><p>Counts come from each course's content at build time. To see what a topic builds on, open the <a href="https://papers.dotslasha.in/graph/">paper prerequisite graph</a>.</p></div>
   {{range .Stages}}{{if .Courses}}<div class="course-line line-{{.Line}}" aria-labelledby="stage-{{.ID}}">
     <h3 class="course-line-head" id="stage-{{.ID}}"><span class="line-swatch" aria-hidden="true"></span><span class="line-number">Line {{.Number}}</span> {{.Label}}<span class="line-note">{{.Note}}</span></h3>
     <ol class="course-list">

@@ -1,7 +1,7 @@
 {{define "page"}}{{with .Extra}}
 <section class="graph-head">
   <div><span class="kicker">Prerequisite graph</span><h1 class="display graph-title">What each paper builds on</h1>
-  <p class="lede">Papers on the left come first. An edge runs from a prerequisite to the paper that needs it. Point at or tab to a paper to light up its full chain of prerequisites and everything that builds on it. Press Enter to open it.</p></div>
+  <p class="lede">Papers on the left come first. An edge runs from a prerequisite to the paper that needs it. Point at or tab to a paper to light up its full chain of prerequisites and everything that builds on it. Click it or press Enter to keep the chain lit while you scroll, and do the same again to open the paper. To clear the highlight, press Escape or click the background.</p></div>
   <form class="graph-filters" aria-label="Filter the graph" data-graph-filters>
     <fieldset><legend class="kicker">Tracks</legend>
     {{range .Tracks}}<label class="graph-filter" data-track="{{.ID}}"><input type="checkbox" name="track" value="{{.ID}}" checked> <span class="swatch" aria-hidden="true"></span>{{.Name}}</label>{{end}}

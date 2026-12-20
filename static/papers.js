@@ -86,8 +86,8 @@
   paintPaths();
   window.addEventListener("storage", (e) => { if (e.key === KEY) paintPaths(); });
 
-  // The prerequisite graph: highlight ancestors and descendants on hover or
-  // focus, and filter by track and tier.
+  // The prerequisite graph: highlight ancestors and descendants on hover,
+  // focus, or click, and filter by track and tier.
   const svg = document.querySelector("[data-graph]");
   if (svg) {
     const nodes = [...svg.querySelectorAll(".graph-node")];
@@ -122,12 +122,30 @@
         if ((desc.has(t) || t === id) && (desc.has(f) || f === id)) e.classList.add("is-desc");
       });
     };
+    // A click pins a node's path so it stays lit while the graph scrolls.
+    // Hover and focus still preview other nodes; leaving them restores the pin.
+    // A second click on the pinned node follows its link.
+    let pinned = null;
+    const restore = () => { if (pinned) focusNode(pinned); else clear(); };
+    const pin = (node) => {
+      pinned?.removeAttribute("aria-current");
+      pinned = node;
+      pinned?.setAttribute("aria-current", "true");
+      restore();
+    };
     nodes.forEach((n) => {
       n.addEventListener("mouseenter", () => focusNode(n));
       n.addEventListener("focus", () => focusNode(n));
-      n.addEventListener("mouseleave", clear);
-      n.addEventListener("blur", clear);
+      n.addEventListener("mouseleave", restore);
+      n.addEventListener("blur", restore);
+      n.addEventListener("click", (e) => {
+        if (n === pinned || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        pin(n);
+      });
     });
+    svg.addEventListener("click", (e) => { if (pinned && !e.target.closest(".graph-node")) pin(null); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pinned) pin(null); });
     const done = doneSet();
     nodes.forEach((n) => n.classList.toggle("is-done", done.has(n.dataset.id)));
     const form = document.querySelector("[data-graph-filters]");
@@ -141,6 +159,7 @@
         if (off) { hidden.add(n.dataset.id); n.setAttribute("tabindex", "-1"); } else { n.removeAttribute("tabindex"); }
       });
       edges.forEach((e) => e.classList.toggle("is-filtered", hidden.has(e.dataset.from) || hidden.has(e.dataset.to)));
+      if (pinned && hidden.has(pinned.dataset.id)) pin(null);
     });
   }
 

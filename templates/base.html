@@ -23,7 +23,7 @@
     <span class="brand-type"><span class="brand-name">{{.Site.Wordmark}}<span class="brand-slash"> /</span></span><span class="brand-subtitle">{{.Site.Subtitle}}</span></span>
   </a>
   <nav class="topbar-nav" aria-label="{{.Site.Name}}">
-    {{if eq .Site.ID "papers"}}<a href="/">Papers</a><a href="/graph/">Graph</a><a href="/paths/">Paths</a><a href="/tracks/">Tracks</a><a href="/dives/">Deep dives</a>{{else}}<a href="/#all-courses">All courses</a>{{end}}
+    {{if eq .Site.ID "papers"}}<a href="/">Papers</a><a href="/graph/">Graph</a><a href="/paths/">Paths</a><a href="/tracks/">Tracks</a><a href="/dives/">Deep dives</a>{{else}}<a href="/#all-courses">All courses</a><a href="https://papers.dotslasha.in/graph/">Paper graph</a>{{end}}
   </nav>
   {{if eq .Site.ID "papers"}}<button class="icon-button search-button" type="button" data-search-open aria-label="Search papers (press /)" aria-keyshortcuts="/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>{{end}}
   <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme">
