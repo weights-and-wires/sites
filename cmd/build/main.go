@@ -89,24 +89,26 @@ type HubView struct {
 	Stages       []StageView
 	Courses      []CourseView
 	TotalLessons int
-	Map          template.HTML // the transit map SVG, see metro.go
+	Map          template.HTML // the terraces roadmap SVG, see terraces.go
+	Mini         template.HTML // the same picture without labels, for narrow screens
 }
 
-// StageView is one line of the hub map: a stage and its courses.
+// StageView is one terrace of the hub roadmap: a stage and its courses.
 type StageView struct {
 	content.Stage
 	Number  string
-	Line    int // 1-based line number, the --series-N colour
+	Line    int // 1-based position, which picks the stage colour
 	Courses []CourseView
 }
 
-// CourseView is one hub course: a station on the map and a row in the list.
+// CourseView is one hub course: a tower in the roadmap and a row in the list.
 type CourseView struct {
 	content.Course
 	Number     string
 	Count      int
 	Live       bool
 	StageLabel string
+	Line       int // the stage's position, for the colour of its mark
 	Paths      []content.Path
 }
 
@@ -309,12 +311,14 @@ func (b *builder) hubView(hub content.Hub, paths []content.Path) HubView {
 		sv := StageView{Stage: st, Number: fmt.Sprintf("%02d", i+1), Line: i + 1}
 		for _, cv := range v.Courses {
 			if cv.Stage == st.ID {
+				cv.Line = sv.Line
 				sv.Courses = append(sv.Courses, cv)
 			}
 		}
 		v.Stages = append(v.Stages, sv)
 	}
-	v.Map = metroMap(v.Stages)
+	v.Map = terraceScene(v.Stages, true)
+	v.Mini = terraceScene(v.Stages, false)
 	return v
 }
 
@@ -340,14 +344,7 @@ func (b *builder) writeAssets(site string, math bool) (Assets, error) {
 	if err != nil {
 		return Assets{}, err
 	}
-	faviconFile := "static/favicon.svg"
-	if site == "courses" {
-		faviconFile = "static/favicon-courses.svg"
-	}
-	favicon, err := os.ReadFile(filepath.Join(b.root, faviconFile))
-	if err != nil {
-		return Assets{}, err
-	}
+	favicon := faviconSVG(site)
 	a := Assets{
 		CSS:     hashed("site", ".css", css.Bytes()),
 		ThemeJS: hashed("theme", ".js", theme),
@@ -446,8 +443,12 @@ func (b *builder) copyKaTeX(site string) error {
 }
 
 var funcs = template.FuncMap{
-	"add":       func(a, b int) int { return a + b },
-	"trackName": trackName,
+	"brandMark":   brandMark,
+	"courseBlock": courseBlock,
+	"stackMotif":  stackMotif,
+	"readingRoom": readingRoom,
+	"add":         func(a, b int) int { return a + b },
+	"trackName":   trackName,
 	"pct": func(a, b int) int {
 		if b == 0 {
 			return 0

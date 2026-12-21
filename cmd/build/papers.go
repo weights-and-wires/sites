@@ -47,6 +47,9 @@ func (q *mdQueue) render(katexScript string) error {
 		if err != nil {
 			return fmt.Errorf("%s: %w", q.where[i], err)
 		}
+		for i := range heads {
+			heads[i].Text = render.MathText(heads[i].Text, q.formulas)
+		}
 		q.html = append(q.html, render.RestoreMath(body, rendered))
 		q.heads = append(q.heads, heads)
 	}

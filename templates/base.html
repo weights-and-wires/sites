@@ -1,11 +1,11 @@
 {{define "base"}}<!doctype html>
-<html lang="en" data-default-theme="dark">
+<html lang="en" class="site-{{.Site.ID}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{{if eq .Site.ID "courses"}}#f1ebdd{{else}}#f4f7fb{{end}}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{{if eq .Site.ID "courses"}}#121c1b{{else}}#0e1624{{end}}" media="(prefers-color-scheme: dark)">
 <title>{{.Title}}</title>
 <meta name="description" content="{{.Description}}">
 {{if .Assets.FontBody}}<link rel="preload" href="/assets/{{.Assets.FontBody}}" as="font" type="font/woff2" crossorigin>
@@ -19,7 +19,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="/" aria-label="{{.Site.Name}} home">
-    {{if eq .Site.ID "courses"}}<svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="8" fill="currentColor"/><path d="M25.5 14.5A7.5 7.5 0 1 0 25.5 23.5" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="25" y="25" width="5" height="5" rx="1" fill="var(--accent)"/></svg>{{else}}<svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="8" fill="currentColor"/><path d="M11 26V12h6.5a4.5 4.5 0 0 1 0 9H11" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="22" width="5" height="5" rx="1" fill="var(--accent)"/></svg>{{end}}
+    {{brandMark .Site.ID}}
     <span class="brand-type"><span class="brand-name">{{.Site.Wordmark}}<span class="brand-slash"> /</span></span><span class="brand-subtitle">{{.Site.Subtitle}}</span></span>
   </a>
   <nav class="topbar-nav" aria-label="{{.Site.Name}}">

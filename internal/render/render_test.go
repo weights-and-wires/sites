@@ -51,3 +51,11 @@ func TestCodeBlockUsesSlab(t *testing.T) {
 		t.Errorf("code block not wrapped:\n%s", html)
 	}
 }
+
+func TestMathText(t *testing.T) {
+	var items []Math
+	src := ExtractMath(`Two parameters: $\gamma$ and $L^{CPI}$`, "test", &items)
+	if got, want := MathText(src, items), "Two parameters: γ and L^CPI"; got != want {
+		t.Errorf("MathText = %q, want %q", got, want)
+	}
+}

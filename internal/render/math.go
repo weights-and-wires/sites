@@ -132,6 +132,26 @@ func RestoreMath(html string, rendered []string) string {
 	})
 }
 
+// texSymbols covers the commands that appear in headings.
+var texSymbols = strings.NewReplacer(
+	`\alpha`, "α", `\beta`, "β", `\gamma`, "γ", `\delta`, "δ", `\epsilon`, "ε",
+	`\theta`, "θ", `\lambda`, "λ", `\mu`, "μ", `\pi`, "π", `\sigma`, "σ",
+	`\`, "", "{", "", "}", "",
+)
+
+// MathText swaps placeholder tokens for readable plain text, for places that
+// can't hold KaTeX output, such as the table of contents and search.
+func MathText(text string, items []Math) string {
+	return tokenRe.ReplaceAllStringFunc(text, func(tok string) string {
+		var n int
+		fmt.Sscanf(tokenRe.FindStringSubmatch(tok)[2], "%d", &n)
+		if n >= len(items) {
+			return tok
+		}
+		return texSymbols.Replace(items[n].TeX)
+	})
+}
+
 // KaTeX renders every formula in one Node process. A formula KaTeX can't
 // parse fails the build with the page it came from.
 func KaTeX(script string, items []Math) ([]string, error) {

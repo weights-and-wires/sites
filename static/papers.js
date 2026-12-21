@@ -65,6 +65,8 @@
   function paintPaths() {
     const done = doneSet();
     document.querySelectorAll("[data-mark-done]").forEach((box) => { box.checked = done.has(box.dataset.markDone); });
+    // The sheets in the stack pictures: tint the papers you have read.
+    document.querySelectorAll("[data-sheet]").forEach((el) => el.classList.toggle("is-read", done.has(el.dataset.sheet)));
     document.querySelectorAll("[data-path-papers]").forEach((el) => {
       const ids = el.dataset.pathPapers.split(" ").filter(Boolean);
       const n = ids.filter((id) => done.has(id)).length;

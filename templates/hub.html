@@ -1,7 +1,7 @@
 {{define "page"}}{{with .Hub}}
 <section class="hero hero-single hub-hero">
   <div>
-    <span class="kicker">Courses · dotslasha.in</span>
+    <span class="kicker">Courses on dotslasha.in</span>
     <h1>{{.Title}}</h1>
     <p class="lede">{{.Lede}}</p>
     <div class="hero-actions">
@@ -11,20 +11,21 @@
     </div>
     <div class="hero-meta"><span>{{len .Courses}} courses</span><span>{{.TotalLessons}} lessons and chapters</span><span>Reading is open to everyone</span><span>Exercises and labs need a sign-in. Accounts are given out by the course owner.</span></div>
   </div>
+  <div class="hero-art mini-art">{{.Mini}}</div>
 </section>
 
 <section id="roadmap" class="roadmap" aria-labelledby="roadmap-title">
-  <div class="section-heading"><div><span class="kicker">Learning roadmap</span><h2 id="roadmap-title">A suggested order</h2></div><p>Start anywhere you like. Each line is a stage and builds on the one before it.</p></div>
-  <div class="metro" data-metro>{{.Map}}</div>
+  <div class="section-heading"><div><span class="kicker">Learning roadmap</span><h2 id="roadmap-title">A suggested order</h2></div><p>Start anywhere you like. Each terrace is a stage and builds on the one below it, and the trail climbs from one to the next. A tower is as tall as its course is long, with a band for every ten lessons.</p></div>
+  <div class="terrace-wrap" data-roadmap>{{.Map}}</div>
 </section>
 
 <section id="all-courses" class="course-index" aria-labelledby="all-courses-title">
   <div class="section-heading"><div><span class="kicker">All courses</span><h2 id="all-courses-title">Pick a course</h2></div><p>Counts come from each course's content at build time. To see what a topic builds on, open the <a href="https://papers.dotslasha.in/graph/">paper prerequisite graph</a>.</p></div>
   {{range .Stages}}{{if .Courses}}<div class="course-line line-{{.Line}}" aria-labelledby="stage-{{.ID}}">
-    <h3 class="course-line-head" id="stage-{{.ID}}"><span class="line-swatch" aria-hidden="true"></span><span class="line-number">Line {{.Number}}</span> {{.Label}}<span class="line-note">{{.Note}}</span></h3>
+    <h3 class="course-line-head" id="stage-{{.ID}}"><span class="line-swatch" aria-hidden="true"></span><span class="line-number">Stage {{.Number}}</span> {{.Label}}<span class="line-note">{{.Note}}</span></h3>
     <ol class="course-list">
     {{range .Courses}}<li class="course-row"{{with .ProgressURL}} data-progress-url="{{.}}"{{end}} data-course="{{.ID}}">
-      <span class="course-mark" aria-hidden="true">{{.Mark}}</span>
+      <span class="course-mark" aria-hidden="true">{{courseBlock . .Line}}</span>
       <div class="course-main">
         <h4><a href="{{.URL}}">{{.Name}}</a></h4>
         <p>{{.Blurb}}</p>

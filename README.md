@@ -16,6 +16,15 @@ site to `internal/assets/public/`. `cmd/serve` embeds that directory and serves
 it, picking the site by the `Host` header. The container image is `FROM
 scratch` with the one binary.
 
+## Look and feel
+
+Both sites use the Isometric theme from ifkash.dev, in two variations set by a
+class on `<html>` (`site-papers`, `site-courses`) in `static/course.css`. The
+pictures are generated at build time with the projection in `cmd/build/iso.go`:
+the reading room on the papers home (`stacks.go`), the terraces roadmap on the
+hub (`terraces.go`), and the brand marks and favicons (`brand.go`). The themes
+follow the system setting until the reader picks one.
+
 ## Course progress on the hub
 
 A course card on the hub shows the signed-in reader's progress when its entry

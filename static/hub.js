@@ -1,6 +1,6 @@
 // Hub page: shows the signed-in reader's progress on each course row that
-// opts in with data-progress-url, and fills the matching station ring on the
-// transit map. The first course that is started but not finished gets the
+// opts in with data-progress-url, and fills the matching progress bar on the
+// course tower on the roadmap. The first course that is started but not finished gets the
 // "you are here" pulse (the pulse is CSS and stops under reduced motion). The request is a simple cross-origin GET
 // with credentials and no custom headers, so the browser sends no preflight.
 // Any failure leaves the card unchanged.
