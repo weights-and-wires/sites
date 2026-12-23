@@ -74,7 +74,7 @@ courses:
     repo: weights-and-wires/ml
     glob: "content/lessons/*.md"
     progress: true
-    paths: [transformer-to-modern-llm]
+    paths: [transformer-to-llm]
   - id: gpu
     mark: GPU
     name: GPU programming
@@ -88,7 +88,7 @@ courses:
     repo: kashifulhaque/learn-gpu
     glob: "content/chapters/*.md"
     progress: true
-    paths: [path-to-flashattention]
+    paths: [flashattention]
   - id: rocm
     mark: HIP
     name: GPU programming with ROCm and HIP
@@ -122,7 +122,7 @@ courses:
     repo: kashifulhaque/learn-inference
     glob: "content/chapters/*.md"
     progress: true
-    paths: [serving-an-llm-fast]
+    paths: [serving]
   - id: rl
     mark: RL
     name: Reinforcement learning
@@ -136,7 +136,7 @@ courses:
     repo: weights-and-wires/rl
     glob: "content/lessons/*.md"
     progress: true
-    paths: [rl-to-rlhf-to-reasoning]
+    paths: [deep-rl-foundations, rl-to-reasoning]
   - id: rl-stats
     mark: RLS
     name: RL, read as statistics
@@ -162,4 +162,4 @@ courses:
     repo: weights-and-wires/speech
     glob: "content/lessons/*.md"
     progress: true
-    paths: [speech-ctc-to-speech-llms]
+    paths: [speech]

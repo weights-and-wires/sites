@@ -57,6 +57,9 @@ type Assets struct {
 	Favicon  string
 	PapersJS string
 	HubJS    string
+	// SearchJS is the search palette (static/search-widget.js with the course
+	// list filled in). The courses site also serves it at /search-widget.js.
+	SearchJS string
 	WorkerJS string
 	Harness  string
 	EditorJS string
@@ -89,8 +92,17 @@ type HubView struct {
 	Stages       []StageView
 	Courses      []CourseView
 	TotalLessons int
-	Map          template.HTML // the terraces roadmap SVG, see terraces.go
-	Mini         template.HTML // the same picture without labels, for narrow screens
+	// Layers is Stages from the top of the stack down, for the stack diagram:
+	// the last stage is drawn on top and the first sits on the silicon.
+	Layers []StageView
+	// Paths are the reading paths the courses list, each with its courses.
+	Paths []HubPath
+}
+
+// HubPath is a reading path on the hub and the courses that point to it.
+type HubPath struct {
+	content.Path
+	Courses []CourseView
 }
 
 // StageView is one terrace of the hub roadmap: a stage and its courses.
@@ -317,8 +329,22 @@ func (b *builder) hubView(hub content.Hub, paths []content.Path) HubView {
 		}
 		v.Stages = append(v.Stages, sv)
 	}
-	v.Map = terraceScene(v.Stages, true)
-	v.Mini = terraceScene(v.Stages, false)
+	for i := len(v.Stages) - 1; i >= 0; i-- {
+		v.Layers = append(v.Layers, v.Stages[i])
+	}
+	seen := map[string]int{}
+	for _, st := range v.Stages {
+		for _, cv := range st.Courses {
+			for _, p := range cv.Paths {
+				if i, ok := seen[p.ID]; ok {
+					v.Paths[i].Courses = append(v.Paths[i].Courses, cv)
+					continue
+				}
+				seen[p.ID] = len(v.Paths)
+				v.Paths = append(v.Paths, HubPath{Path: p, Courses: []CourseView{cv}})
+			}
+		}
+	}
 	return v
 }
 
@@ -332,7 +358,12 @@ func (b *builder) writeAssets(site string, math bool) (Assets, error) {
 		return Assets{}, err
 	}
 	css.WriteString(fontCSS)
-	for _, f := range []string{"ui/tokens.css", "ui/type.css", "ui/components.css", "static/site.css", "static/course.css"} {
+	// The hub has its own stylesheet; papers keeps the shared kit and theme.
+	sheets := []string{"ui/tokens.css", "ui/type.css", "ui/components.css", "static/site.css", "static/course.css"}
+	if site == "courses" {
+		sheets = []string{"static/hub.css"}
+	}
+	for _, f := range sheets {
 		data, err := os.ReadFile(filepath.Join(b.root, f))
 		if err != nil {
 			return Assets{}, err
@@ -362,6 +393,16 @@ func (b *builder) writeAssets(site string, math bool) (Assets, error) {
 		}
 		a.HubJS = hashed("hub", ".js", data)
 		files[a.HubJS] = data
+		widget, err := b.searchWidget()
+		if err != nil {
+			return a, err
+		}
+		a.SearchJS = hashed("search-widget", ".js", widget)
+		files[a.SearchJS] = widget
+		// The stable, unhashed copy that course sites embed.
+		if err := b.write(site, "search-widget.js", widget); err != nil {
+			return a, err
+		}
 	}
 	if site == "papers" {
 		for _, f := range []struct {
@@ -444,7 +485,6 @@ func (b *builder) copyKaTeX(site string) error {
 
 var funcs = template.FuncMap{
 	"brandMark":   brandMark,
-	"courseBlock": courseBlock,
 	"stackMotif":  stackMotif,
 	"readingRoom": readingRoom,
 	"add":         func(a, b int) int { return a + b },
@@ -463,7 +503,12 @@ func hashed(stem, ext string, data []byte) string {
 }
 
 func (b *builder) page(site, path, tmpl string, data Page) error {
-	t, err := template.New("base").Funcs(funcs).ParseFiles(filepath.Join(b.root, "templates/base.html"), filepath.Join(b.root, "templates", tmpl))
+	// The courses site has its own layout (the hub shell); papers uses base.html.
+	layout := "templates/base.html"
+	if site == "courses" {
+		layout = "templates/hub_base.html"
+	}
+	t, err := template.New("base").Funcs(funcs).ParseFiles(filepath.Join(b.root, layout), filepath.Join(b.root, "templates", tmpl))
 	if err != nil {
 		return err
 	}

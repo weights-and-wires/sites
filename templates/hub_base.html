@@ -1,0 +1,43 @@
+{{define "base"}}<!doctype html>
+<html lang="en" class="site-{{.Site.ID}}" data-default-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d0c">
+<title>{{.Title}}</title>
+<meta name="description" content="{{.Description}}">
+{{if .Assets.FontBody}}<link rel="preload" href="/assets/{{.Assets.FontBody}}" as="font" type="font/woff2" crossorigin>
+{{end}}<link rel="icon" href="/assets/{{.Assets.Favicon}}" type="image/svg+xml">
+<script src="/assets/{{.Assets.ThemeJS}}" data-theme-key="courses.theme"></script>
+<link rel="stylesheet" href="/assets/{{.Assets.CSS}}">
+</head>
+<body class="site-{{.Site.ID}}">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <button class="bar-toc" type="button" data-toc-toggle aria-controls="toc" aria-expanded="false"><span class="bar-toc-icon" aria-hidden="true"></span>Index</button>
+  <a class="brand" href="/" aria-label="Courses home">
+    <span class="brand-glyph" aria-hidden="true">./</span><span class="brand-name">courses</span><span class="brand-sub">learn ai systems</span>
+  </a>
+  <button class="bar-search" type="button" data-search-open aria-label="Search every course" aria-keyshortcuts="Control+K Meta+K /">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+    <span class="bar-search-text">Search lessons, labs, chapters</span>
+    <kbd class="bar-search-key" data-mod-key>Ctrl K</kbd>
+  </button>
+  <nav class="bar-nav" aria-label="Elsewhere">
+    <a href="https://papers.dotslasha.in/">Papers</a>
+    <a href="https://papers.dotslasha.in/graph/">Graph</a>
+    <a href="https://home.ifkash.dev/">Home</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme-set="dark" aria-pressed="true">Dark</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+  </div>
+</header>
+{{block "shell" .}}<main id="main" class="solo" tabindex="-1">
+{{template "page" .}}
+</main>{{end}}
+<script src="/assets/{{.Assets.SearchJS}}" defer></script>
+{{block "scripts" .}}{{end}}
+</body>
+</html>
+{{end}}

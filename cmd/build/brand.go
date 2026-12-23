@@ -7,20 +7,14 @@ import (
 	"strings"
 )
 
-// The brand marks: a stack of paper sheets for the papers site and a flight
-// of terraces for the courses site, both little isometric solids. In the page
-// they take the theme's paints through CSS classes; the favicon is a separate
-// file, so it carries its own fixed colours (the Daylight paints).
+// The papers brand mark is a stack of paper sheets, a little isometric solid.
+// In the page it takes the theme's paints through CSS classes; the favicon is
+// a separate file, so it carries its own fixed colours (the Daylight paints).
+// The courses hub has its own flat "./" mark (hubFavicon), drawn in the hub's
+// phosphor green on near-black.
 
-// brandBoxes returns the solids of a site's mark.
+// brandBoxes returns the solids of the papers mark.
 func brandBoxes(site string) []isoBox {
-	if site == "courses" {
-		var out []isoBox
-		for i, p := range []string{"slate", "teal", "gold", "coral"} {
-			out = append(out, isoBox{X: 0, Y: float64(3-i) * 0.875, Z: 0, W: 2, D: 0.875, H: 0.5 * float64(i+1), Paint: p})
-		}
-		return out
-	}
 	out := []isoBox{{X: 0.125, Y: 0.125, Z: 0, W: 1.5, D: 1.125, H: 2, Paint: "ink"}}
 	for i := 0; i < 4; i++ {
 		p := "blue"
@@ -75,6 +69,9 @@ func mixHex(a, b string, t float64) string {
 
 // faviconSVG is the standalone favicon for a site.
 func faviconSVG(site string) []byte {
+	if site == "courses" {
+		return []byte(hubFavicon)
+	}
 	boxes := isoSort(brandBoxes(site))
 	e := newExtent()
 	for _, b := range boxes {
@@ -97,3 +94,12 @@ func faviconSVG(site string) []byte {
 	s.WriteString(`</svg>`)
 	return []byte(s.String())
 }
+
+// hubFavicon is the courses hub mark: a dot and a slash ("./") on a
+// near-black tile, drawn as shapes so it needs no font.
+const hubFavicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
+	`<rect width="32" height="32" rx="3" fill="#0b0d0c"/>` +
+	`<rect x=".5" y=".5" width="31" height="31" rx="2.5" fill="none" stroke="#2c332e"/>` +
+	`<rect x="6" y="20" width="6" height="6" fill="#45e39b"/>` +
+	`<path d="M15 26 22 6h4.5l-7 20z" fill="#45e39b"/>` +
+	`</svg>`

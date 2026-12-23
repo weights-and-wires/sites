@@ -18,16 +18,43 @@ scratch` with the one binary.
 
 ## Look and feel
 
-Both sites use the Isometric theme from ifkash.dev, in two variations set by a
-class on `<html>` (`site-papers`, `site-courses`) in `static/course.css`. The
-pictures are generated at build time with the projection in `cmd/build/iso.go`:
-the reading room on the papers home (`stacks.go`), the terraces roadmap on the
-hub (`terraces.go`), and the brand marks and favicons (`brand.go`). The themes
-follow the system setting until the reader picks one.
+papers.dotslasha.in uses the Isometric theme from ifkash.dev: the shared kit in
+`ui/` plus `static/site.css` and `static/course.css`. Its pictures are
+generated at build time with the projection in `cmd/build/iso.go`: the reading
+room on the papers home (`stacks.go`) and the brand mark and favicon
+(`brand.go`).
+
+courses.dotslasha.in has its own layout and stylesheet, a reference-book
+design: `templates/hub_base.html`, `templates/hub.html`, and `static/hub.css`.
+The courses CSS bundle is `static/hub.css` alone, so changes to the hub never
+reach papers or the course apps that vendor `ui/`, and the reverse. The hub is
+dark-first (`data-default-theme="dark"`, theme key `courses.theme`) with a
+light mode, a table of contents on the left (a drawer below 960px), the "stack"
+diagram of stages and courses, and an index of course entries. Keys: `/` or
+Ctrl/Cmd-K search, `j` and `k` move between courses, `t` flips the theme.
+
+## Search
+
+The hub's search palette is `static/search-widget.js`. It queries
+`GET /api/search` on the hub's origin with the session cookie (the search
+service sits behind the SSO soft-auth, which answers 401 to readers who aren't
+signed in). The build fills in the course list for the course filter and
+writes the widget twice: as a hashed asset for the hub, and at the stable path
+`/search-widget.js` for other sites. To add it to a course site:
+
+```html
+<script src="https://courses.dotslasha.in/search-widget.js" defer data-course="gpu" data-slash="false"></script>
+```
+
+The options are documented at the top of the file. Cross-origin use needs the
+search service to send CORS headers for the course origins
+(`Access-Control-Allow-Origin` with the exact origin and
+`Access-Control-Allow-Credentials: true`), and the course site's CSP must allow
+the script and `connect-src https://courses.dotslasha.in`.
 
 ## Course progress on the hub
 
-A course card on the hub shows the signed-in reader's progress when its entry
+A course entry on the hub shows the signed-in reader's progress when its entry
 in `content/hub/courses.yaml` sets `progress: true`. The build renders
 `data-progress-url` on that card, and `static/hub.js` fetches
 `/api/progress/summary` from the course host with the session cookie. If the

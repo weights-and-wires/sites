@@ -1,45 +1,136 @@
-{{define "page"}}{{with .Hub}}
-<section class="hero hero-single hub-hero">
-  <div>
-    <span class="kicker">Courses on dotslasha.in</span>
-    <h1>{{.Title}}</h1>
-    <p class="lede">{{.Lede}}</p>
-    <div class="hero-actions">
-      <a class="button button-primary roadmap-main" href="#roadmap">See the roadmap</a>
-      <a class="button button-primary roadmap-alt" href="#all-courses">Pick a course</a>
-      <a class="button" href="https://slate.dotslasha.in/" target="_blank" rel="noopener">Learn with Slate <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="hero-meta"><span>{{len .Courses}} courses</span><span>{{.TotalLessons}} lessons and chapters</span><span>Reading is open to everyone</span><span>Exercises and labs need a sign-in. Accounts are given out by the course owner.</span></div>
+{{define "shell"}}{{with .Hub}}
+<div class="shell">
+<div class="scrim" data-toc-scrim hidden></div>
+<nav id="toc" class="toc" aria-label="Course index">
+  <p class="toc-head"><span>Index</span><span class="toc-head-count">{{len .Courses}} courses</span></p>
+  <ol class="tree">
+    <li><a href="#top" data-spy="top"><span class="tree-n">00</span>Overview</a></li>
+    <li><a href="#stack" data-spy="stack"><span class="tree-n">§</span>The stack</a></li>
+    {{range .Stages}}{{if .Courses}}<li class="tree-branch">
+      <a href="#stage-{{.ID}}" data-spy="stage-{{.ID}}"><span class="tree-n">{{.Number}}</span>{{.Label}}</a>
+      <ol>
+        {{range .Courses}}<li><a href="#course-{{.ID}}" data-spy="course-{{.ID}}" data-toc-course="{{.ID}}"><span class="tree-name">{{.Name}}</span><span class="tree-leader" aria-hidden="true"></span><span class="tree-count" data-toc-count>{{.Count}}</span></a></li>
+        {{end}}
+      </ol>
+    </li>{{end}}{{end}}
+    {{if .Paths}}<li><a href="#paths" data-spy="paths"><span class="tree-n">¶</span>Reading paths</a></li>{{end}}
+  </ol>
+  <p class="toc-sub">Elsewhere</p>
+  <ul class="tree tree-out">
+    <li><a href="https://papers.dotslasha.in/">Papers<span aria-hidden="true"> ↗</span></a></li>
+    <li><a href="https://papers.dotslasha.in/graph/">Paper graph<span aria-hidden="true"> ↗</span></a></li>
+    <li><a href="https://slate.dotslasha.in/" target="_blank" rel="noopener">Learn with Slate<span aria-hidden="true"> ↗</span></a></li>
+    <li><a href="https://home.ifkash.dev/">home.ifkash.dev<span aria-hidden="true"> ↗</span></a></li>
+  </ul>
+  <dl class="toc-keys" aria-label="Keyboard shortcuts">
+    <div><dt><kbd>/</kbd></dt><dd>search</dd></div>
+    <div><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>next, previous course</dd></div>
+    <div><dt><kbd>t</kbd></dt><dd>theme</dd></div>
+  </dl>
+</nav>
+
+<main id="main" tabindex="-1">
+<header id="top" class="intro" data-spy-target>
+  <p class="crumb"><span class="crumb-host">courses.dotslasha.in</span><span class="crumb-path">/index</span></p>
+  <h1>{{.Title}}</h1>
+  <p class="lede">{{.Lede}}</p>
+  <div class="searchbox">
+    <button class="searchbar" type="button" data-search-open aria-label="Search every course" aria-keyshortcuts="Control+K Meta+K /">
+      <span class="searchbar-prompt" aria-hidden="true">?</span>
+      <span class="searchbar-text">Ask about any lesson, chapter, or lab</span>
+      <span class="searchbar-keys" aria-hidden="true"><kbd data-mod-key>Ctrl K</kbd> <kbd>/</kbd></span>
+    </button>
+    <p class="examples"><span class="examples-label">Try</span>
+      <button type="button" data-search-open data-q="how does a warp scheduler hide latency">how does a warp scheduler hide latency</button>
+      <button type="button" data-search-open data-q="paged KV cache">paged KV cache</button>
+      <button type="button" data-search-open data-q="PPO clipped objective">PPO clipped objective</button>
+      <button type="button" data-search-open data-q="virtual memory page tables">virtual memory page tables</button>
+    </p>
   </div>
-  <div class="hero-art mini-art">{{.Mini}}</div>
-</section>
+  <dl class="spec">
+    <div><dt>Courses</dt><dd>{{len .Courses}}</dd></div>
+    <div><dt>Lessons and chapters</dt><dd>{{.TotalLessons}}</dd></div>
+    <div><dt>Reading</dt><dd>Open to everyone</dd></div>
+    <div><dt>Exercises and labs</dt><dd>Need a sign-in</dd></div>
+  </dl>
+  <p class="intro-note">Accounts are given out by the course owner. Prefer a guided tutor? <a href="https://slate.dotslasha.in/" target="_blank" rel="noopener">Learn with Slate<span aria-hidden="true"> ↗</span></a></p>
+</header>
 
-<section id="roadmap" class="roadmap" aria-labelledby="roadmap-title">
-  <div class="section-heading"><div><span class="kicker">Learning roadmap</span><h2 id="roadmap-title">A suggested order</h2></div><p>Start anywhere you like. Each terrace is a stage and builds on the one below it, and the trail climbs from one to the next. A tower is as tall as its course is long, with a band for every ten lessons.</p></div>
-  <div class="terrace-wrap" data-roadmap>{{.Map}}</div>
-</section>
-
-<section id="all-courses" class="course-index" aria-labelledby="all-courses-title">
-  <div class="section-heading"><div><span class="kicker">All courses</span><h2 id="all-courses-title">Pick a course</h2></div><p>Counts come from each course's content at build time. To see what a topic builds on, open the <a href="https://papers.dotslasha.in/graph/">paper prerequisite graph</a>.</p></div>
-  {{range .Stages}}{{if .Courses}}<div class="course-line line-{{.Line}}" aria-labelledby="stage-{{.ID}}">
-    <h3 class="course-line-head" id="stage-{{.ID}}"><span class="line-swatch" aria-hidden="true"></span><span class="line-number">Stage {{.Number}}</span> {{.Label}}<span class="line-note">{{.Note}}</span></h3>
-    <ol class="course-list">
-    {{range .Courses}}<li class="course-row"{{with .ProgressURL}} data-progress-url="{{.}}"{{end}} data-course="{{.ID}}">
-      <span class="course-mark" aria-hidden="true">{{courseBlock . .Line}}</span>
-      <div class="course-main">
-        <h4><a href="{{.URL}}">{{.Name}}</a></h4>
-        <p>{{.Blurb}}</p>
-        {{if .Paths}}<div class="path-links"><span class="kicker">Read alongside</span><ul>{{range .Paths}}<li><a href="https://papers.dotslasha.in/paths/{{.ID}}/">{{.Title}}</a></li>{{end}}</ul></div>{{end}}
-      </div>
-      <div class="course-meta">
-        <span class="course-count">{{if .Count}}{{.Count}} {{.Unit}}{{end}}</span>
-        {{if .Tracks}}<ul class="track-list" aria-label="Topics">{{range .Tracks}}<li class="chip">{{.}}</li>{{end}}</ul>{{end}}
-        {{if .ProgressURL}}<div class="hub-progress" data-progress-out aria-live="polite"></div>{{end}}
-      </div>
-    </li>{{end}}
+<section id="stack" class="sec" aria-labelledby="stack-title" data-spy-target>
+  <div class="sec-head">
+    <h2 id="stack-title"><span class="sec-n">§</span>The stack, from the silicon up</h2>
+    <p>A suggested order. Start anywhere you like: each layer builds on the one below it. A block is as wide as its course is long.</p>
+  </div>
+  <div class="stack">
+    <p class="stack-cap stack-top" aria-hidden="true"><span>models, agents, and audio</span><span>↑</span></p>
+    <ol class="stack-layers" reversed>
+    {{range .Layers}}{{if .Courses}}<li class="layer">
+      <a class="layer-label" href="#stage-{{.ID}}"><span class="layer-n">L{{.Number}}</span><span class="layer-name">{{.Label}}</span><span class="layer-note">{{.Note}}</span></a>
+      <ul class="layer-blocks">
+        {{range .Courses}}<li style="--w:{{.Count}}"><a class="blk" href="{{.URL}}" data-station="{{.ID}}" aria-label="{{.Name}}, {{.Count}} {{.Unit}}">
+          <span class="blk-mark">{{.Mark}}</span>
+          <span class="blk-name">{{.Name}}</span>
+          <span class="blk-count">{{.Count}} {{.Unit}}</span>
+          {{if .ProgressURL}}<span class="blk-bar" aria-hidden="true"><span data-ring></span></span>{{end}}
+        </a></li>
+        {{end}}
+      </ul>
+    </li>{{end}}{{end}}
     </ol>
-  </div>{{end}}{{end}}
+    <p class="stack-cap stack-base" aria-hidden="true"><span>silicon</span><span class="stack-pins"></span></p>
+  </div>
 </section>
+
+{{range .Stages}}{{if .Courses}}<section id="stage-{{.ID}}" class="sec stage" aria-labelledby="stage-{{.ID}}-title" data-spy-target>
+  <div class="sec-head">
+    <h2 id="stage-{{.ID}}-title"><span class="sec-n">{{.Number}}</span>{{.Label}}</h2>
+    <p>{{.Note}}.</p>
+  </div>
+  <ol class="entries">
+  {{range .Courses}}<li id="course-{{.ID}}" class="entry" data-course="{{.ID}}"{{with .ProgressURL}} data-progress-url="{{.}}"{{end}} data-spy-target>
+    <div class="entry-head">
+      <span class="entry-mark" aria-hidden="true">{{.Mark}}</span>
+      <h3><a href="{{.URL}}" data-entry-link>{{.Name}}</a></h3>
+      <span class="entry-count">{{if .Count}}{{.Count}} {{.Unit}}{{end}}</span>
+    </div>
+    <p class="entry-blurb">{{.Blurb}}</p>
+    <div class="entry-foot">
+      {{if .Tracks}}<ul class="tags" aria-label="Topics">{{range .Tracks}}<li>{{.}}</li>{{end}}</ul>{{end}}
+      <span class="entry-host">{{.URL}}</span>
+    </div>
+    {{if .Paths}}<p class="entry-paths"><span class="entry-paths-label">Read alongside</span>{{range .Paths}} <a href="https://papers.dotslasha.in/paths/{{.ID}}/">{{.Title}}</a>{{end}}</p>{{end}}
+    {{if .ProgressURL}}<div class="hub-progress" data-progress-out aria-live="polite"></div>{{end}}
+  </li>{{end}}
+  </ol>
+</section>{{end}}{{end}}
+
+{{if .Paths}}<section id="paths" class="sec" aria-labelledby="paths-title" data-spy-target>
+  <div class="sec-head">
+    <h2 id="paths-title"><span class="sec-n">¶</span>Reading paths</h2>
+    <p>Papers to read next to a course, in order, on papers.dotslasha.in. To see what a topic builds on, open the <a href="https://papers.dotslasha.in/graph/">paper prerequisite graph</a>.</p>
+  </div>
+  <table class="paths">
+    <thead><tr><th scope="col">Path</th><th scope="col">Papers</th><th scope="col">Alongside</th></tr></thead>
+    <tbody>
+    {{range .Paths}}<tr>
+      <th scope="row"><a href="https://papers.dotslasha.in/paths/{{.ID}}/">{{.Title}}</a></th>
+      <td class="paths-n">{{len .Papers}}</td>
+      <td>{{range .Courses}}<a class="paths-course" href="#course-{{.ID}}" title="{{.Name}}">{{.Mark}}</a>{{end}}</td>
+    </tr>{{end}}
+    </tbody>
+  </table>
+  <p class="paths-more"><a href="https://papers.dotslasha.in/paths/">All reading paths<span aria-hidden="true"> →</span></a> <a href="https://papers.dotslasha.in/">Every paper<span aria-hidden="true"> →</span></a></p>
+</section>{{end}}
+
+<footer class="foot">
+  <span>Courses · dotslasha.in</span>
+  <span>Counts come from each course's content at build time.</span>
+  <span>Built {{$.Built}}</span>
+</footer>
+</main>
+</div>
 {{end}}{{end}}
+
+{{define "page"}}{{end}}
 
 {{define "scripts"}}{{if .Assets.HubJS}}<script src="/assets/{{.Assets.HubJS}}" defer></script>{{end}}{{end}}
